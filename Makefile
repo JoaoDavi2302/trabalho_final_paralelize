@@ -11,11 +11,13 @@ OUT_DIR  = resultados
 
 BIN_GERA = $(BIN_DIR)/gera_csv
 BIN_SEQ  = $(BIN_DIR)/sequencial
+BIN_OMP  = $(BIN_DIR)/openmp
 
-all: $(BIN_GERA) $(BIN_SEQ)
+all: $(BIN_GERA) $(BIN_SEQ) $(BIN_OMP) | $(OUT_DIR)
 
 gera_csv: $(BIN_GERA)
 sequencial: $(BIN_SEQ)
+openmp: $(BIN_OMP)
 
 $(BIN_DIR) $(OUT_DIR):
 	mkdir -p $@
@@ -26,6 +28,10 @@ $(BIN_GERA): $(SRC_GERA)/gera_csv.c $(SRC_GERA)/generate_data.c $(INC_DIR)/gener
 $(BIN_SEQ): $(SRC_PROC)/ocorrencias_seq.c $(SRC_PROC)/entrada.c $(SRC_PROC)/ocorrencias.c \
             $(INC_DIR)/entrada.h $(INC_DIR)/ocorrencias.h $(INC_DIR)/generate_data.h | $(BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $(SRC_PROC)/ocorrencias_seq.c $(SRC_PROC)/entrada.c $(SRC_PROC)/ocorrencias.c
+
+$(BIN_OMP): $(SRC_PROC)/ocorrencias_par.c $(SRC_PROC)/entrada.c $(SRC_PROC)/ocorrencias.c \
+            $(INC_DIR)/entrada.h $(INC_DIR)/ocorrencias.h $(INC_DIR)/generate_data.h | $(BIN_DIR)
+	$(CC) $(CFLAGS) -fopenmp -o $@ $(SRC_PROC)/ocorrencias_par.c $(SRC_PROC)/entrada.c $(SRC_PROC)/ocorrencias.c
 
 # Gera os tres arquivos de entrada com a semente 42
 dados: $(BIN_GERA)
@@ -45,4 +51,4 @@ clean:
 valida:
 	./valida.sh
 
-.PHONY: all gera_csv sequencial dados testa clean valida
+.PHONY: all gera_csv sequencial openmp dados testa clean valida

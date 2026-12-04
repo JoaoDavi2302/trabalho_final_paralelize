@@ -183,4 +183,4 @@ escreve_csv(M)
 - Gerador com semente e gerador pseudoaleatório próprio
 - Distribuição de status, tentativas e dias, com coerência entre os campos
 - Os três tamanhos de entrada (pequeno, médio, grande) e a justificativa
-- Caso pequeno com resposta conhecida, calculado à mão, para validação
+- Caso pequeno com resposta conhecida para validação

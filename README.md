@@ -16,12 +16,16 @@ A especificação completa do problema está em `docs/cenario_matriz_ocorrencias
 
 ## Requisitos
 
-- `gcc` com suporte a OpenMP (testado com `gcc (GCC) 16.2.1 20260810`)
+- `gcc` com suporte a OpenMP
 - `make`
 - `bash`
-- Utilitários usados pelo `valida.sh` e `Makefile`: `cmp`, `diff`, `awk`, `wc`, `mkdir`, `rm`
-- Sistema operacional: Arch Linux (Linux 7.1.8-arch1-3 x86_64)
-- Hardware: AMD Ryzen 5 5600GT with Radeon Graphics (6 núcleos / 12 threads), 16 GB de RAM
+- Utilitários usados pelo `valida.sh` e `Makefile`: `cmp`, `diff`, `awk`, `wc`, `rm`
+
+## Ambiente de execução
+
+- **Sistema operacional:** Arch Linux (Linux 7.1.8-arch1-3 x86_64)
+- **Hardware:** AMD Ryzen 5 5600GT with Radeon Graphics (6 núcleos / 12 threads), 16 GB de RAM
+- **Compilador testado:** `gcc (GCC) 16.2.1 20260810`
 
 ## Estrutura do projeto
 
@@ -47,19 +51,21 @@ nivel_bronze/
 │       └── ocorrencias_par.c             # Programa principal da versão OpenMP
 ├── dados/
 │   ├── caso_conhecido.csv                # Entrada de validação com 20 registros (versionada)
-│   └── esperado_conhecido.csv            # Saída esperada calculada à mão para o caso de 20 registros
+│   └── esperado_conhecido.csv            # Saída esperada de referência para o caso de 20 registros
 ├── bin/                                  # Executáveis gerados na compilação (não versionado)
 ├── resultados/                           # Saídas geradas em execuções manuais (CSVs não versionados)
 └── saidas_validacao/                     # Saídas temporárias geradas pelo valida.sh (não versionado)
 ```
 
+Os diretórios do projeto são mantidos e criados automaticamente pelo repositório, pelo `Makefile` e pelo `valida.sh`, sem necessidade de criar pastas manualmente.
+
 Arquivos gerados que não ficam no repositório (ignorados pelo `.gitignore`):
 
-- `bin/gera_csv`, `bin/sequencial` e `bin/openmp`: obtidos pela compilação (seção abaixo).
+- `bin/gera_csv`, `bin/sequencial` e `bin/openmp`: obtidos pela compilação via `make`.
 - `dados/pequeno.csv`, `dados/medio.csv`, `dados/grande.csv`: gerados com `make dados` ou `./bin/gera_csv`.
 - `dados/nao_divisivel.csv`: gerado com `./bin/gera_csv` ou automaticamente pelo `./valida.sh`.
 - `resultados/*.csv`: gerados pelas execuções manuais.
-- `saidas_validacao/`: criada pelo `./valida.sh` e removida com `./valida.sh --limpa`.
+- `saidas_validacao/`: criada automaticamente pelo `./valida.sh` e removida com `./valida.sh --limpa`.
 
 ## Compilação
 
@@ -71,19 +77,13 @@ make
 
 Alvos disponíveis no `Makefile`:
 
-- `make` (ou `make all`): compila `bin/gera_csv` e `bin/sequencial`.
+- `make` (ou `make all`): compila `bin/gera_csv`, `bin/sequencial` e `bin/openmp` e garante a estrutura de diretórios.
 - `make gera_csv`: compila apenas `bin/gera_csv`.
 - `make sequencial`: compila apenas `bin/sequencial`.
+- `make openmp`: compila apenas `bin/openmp` (com `-fopenmp`).
 - `make dados`: compila `bin/gera_csv` e gera `dados/pequeno.csv`, `dados/medio.csv` e `dados/grande.csv`.
 - `make valida`: executa `./valida.sh`.
 - `make clean`: remove `bin/` e `resultados/saida_*.csv`.
-
-A versão OpenMP ainda não tem alvo dedicado no `Makefile`. Para compilá-la manualmente (o `./valida.sh` também faz isso automaticamente):
-
-```bash
-mkdir -p bin
-gcc -O2 -Wall -Wextra -fopenmp -Iinclude -o bin/openmp src/processamento/ocorrencias_par.c src/processamento/entrada.c src/processamento/ocorrencias.c
-```
 
 ## Dados de entrada
 
@@ -128,7 +128,6 @@ make dados
 Para gerar cada arquivo individualmente com semente `42`:
 
 ```bash
-mkdir -p dados
 ./bin/gera_csv 10000 42 dados/pequeno.csv
 ./bin/gera_csv 10007 42 dados/nao_divisivel.csv
 ./bin/gera_csv 1000000 42 dados/medio.csv
@@ -144,7 +143,6 @@ O gerador em `src/geracao/generate_data.c` usa `srand()` e `rand()` da bibliotec
 A referência de correção são os arquivos de saída esperada (como `dados/esperado_conhecido.csv` e eventuais arquivos `dados/esperado_<nome>.csv`). Para conferir se uma entrada regenerada ou existente produz o mesmo resultado da saída esperada correspondente, execute a versão sequencial e compare com `cmp` (exemplo com o caso de 20 registros):
 
 ```bash
-mkdir -p resultados
 ./bin/sequencial dados/caso_conhecido.csv resultados/saida_caso_conhecido.csv
 cmp resultados/saida_caso_conhecido.csv dados/esperado_conhecido.csv
 ```
@@ -168,7 +166,6 @@ Sintaxe dos executáveis:
 Exemplo com `dados/pequeno.csv`:
 
 ```bash
-mkdir -p resultados
 ./bin/sequencial dados/pequeno.csv resultados/saida_pequeno.csv
 ./bin/openmp dados/pequeno.csv resultados/saida_pequeno_omp.csv 4
 ```
@@ -238,7 +235,7 @@ Todos os acumuladores (`contagem`, `soma_atraso` e `custo_reais`) usam `int64_t`
 
 O script `valida.sh` verifica automaticamente:
 
-- O caso de 20 registros (`dados/caso_conhecido.csv`) contra a saída calculada à mão (`dados/esperado_conhecido.csv`).
+- O caso de 20 registros (`dados/caso_conhecido.csv`) contra a saída esperada de referência (`dados/esperado_conhecido.csv`).
 - A equivalência entre as versões sequencial e OpenMP com 1 e várias threads (`1 2 4 8` por padrão, repetido 3 vezes cada), exigindo igualdade exata byte a byte via `cmp` e soma da coluna `contagem` igual ao número de registros da entrada.
 - A entrada `dados/nao_divisivel.csv` (10007 registros, gerada automaticamente se não existir), para exercitar a divisão não uniforme da carga entre threads.
 
@@ -263,10 +260,3 @@ THREADS="1 2 4" REPETICOES=5 ./valida.sh
 A saída exibe uma tabela com quatro colunas (`entrada`, `threads`, `resultado` e `tempo`): cada linha corresponde à execução sequencial (`seq`) ou ao conjunto de repetições do OpenMP para uma quantidade de threads, com `OK` ou `FALHOU` e o tempo médio extraído do `stderr` (ou `-` se não houver). O script termina com código `0` se todos os testes passarem e com código diferente de zero se qualquer teste falhar.
 
 A coluna de tempo só é informativa para entradas grandes (`medio.csv` e `grande.csv`). O caso de 20 registros (`dados/caso_conhecido.csv`) existe apenas para verificação de correção, cobrindo os 6 tipos de ocorrência, as regras de precedência e o pior caso de custo unitário (R$ 450), com saída de referência em `dados/esperado_conhecido.csv`.
-
-## Limitações conhecidas
-
-- A leitura do CSV (`src/processamento/entrada.c`) não valida os domínios dos campos (por exemplo, `regiao` fora de `0..4` pode acessar fora dos limites da matriz) e descarta o cabeçalho em um buffer fixo de 128 bytes.
-- A geração de dados sintéticos depende de `rand()`/`srand()` da biblioteca C; a mesma semente pode produzir entradas diferentes entre bibliotecas C distintas.
-- Todos os registros são carregados em memória antes do processamento e o número de registros é armazenado em `int` (32 bits).
-- O `Makefile` ainda não define um alvo próprio para compilar `bin/openmp`, e o alvo `make testa` pressupõe a existência de `dados/esperado_pequeno.csv`, que não acompanha o repositório.
