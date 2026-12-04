@@ -20,14 +20,14 @@ void processa(const Entrega *v, int n, Celula M[N_TIPOS][N_REGIOES]) {
     int tipo = classifica(&v[i]);
     // dias de atraso
     int atraso = calcula_atraso(&v[i]);
-    // custo em centavos
+    // custo em reais
     int64_t custo = calcula_custo(&v[i], tipo, atraso);
     // celula da matriz: linha pelo tipo e coluna pela regiao
     Celula *c = &M[tipo][v[i].regiao];
     // acumula na celula
     c->contagem += 1;
     c->soma_atraso += atraso;
-    c->custo_cent += custo;
+    c->custo_reais += custo;
   }
 }
 

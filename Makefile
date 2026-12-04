@@ -42,4 +42,7 @@ testa: $(BIN_SEQ) | $(OUT_DIR)
 clean:
 	rm -rf $(BIN_DIR) $(OUT_DIR)/saida_*.csv
 
-.PHONY: all gera_csv sequencial dados testa clean
+valida:
+	./valida.sh
+
+.PHONY: all gera_csv sequencial dados testa clean valida

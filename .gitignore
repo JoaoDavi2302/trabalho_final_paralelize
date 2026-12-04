@@ -3,9 +3,12 @@ bin/
 
 # Dados de entrada gerados (regeraveis via `make dados`)
 dados/*.csv
+!dados/caso_conhecido.csv
+!dados/esperado_conhecido.csv
 
 # Saidas geradas pela execucao
 resultados/*.csv
+saidas_validacao/
 
 # Arquivos temporarios
 *.o

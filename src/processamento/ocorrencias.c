@@ -7,9 +7,9 @@ const char *NOME_TIPO[N_TIPOS] = {"SEM_OCORRENCIA", "ATRASO",
 
 const char *NOME_REGIAO[N_REGIOES] = {"N", "NE", "CO", "SE", "S"};
 
-const int64_t FIXO[N_TIPOS] = {0, 500, 3000, 5000, 2500, 1500};
-const int64_t POR_KG[N_TIPOS] = {0, 0, 400, 800, 100, 0};
-const int64_t POR_DIA[N_TIPOS] = {0, 300, 0, 0, 0, 0};
+const int64_t FIXO[N_TIPOS] = {0, 5, 30, 50, 25, 15};
+const int64_t POR_KG[N_TIPOS] = {0, 0, 4, 8, 1, 0};
+const int64_t POR_DIA[N_TIPOS] = {0, 3, 0, 0, 0, 0};
 
 // Aplica as regras na ordem de precedencia, valendo a primeira que for
 // verdadeira
@@ -59,13 +59,13 @@ int grava_csv(const char *arquivo, Celula M[N_TIPOS][N_REGIOES]) {
     return 0;
   }
   // cabecalho
-  fprintf(f, "tipo,regiao,contagem,soma_atraso,custo_cent\n");
+  fprintf(f, "tipo,regiao,contagem,soma_atraso,custo_reais\n");
   // uma linha por celula, na ordem tipo e regiao
   for (int t = 0; t < N_TIPOS; t++) {
     for (int r = 0; r < N_REGIOES; r++) {
       fprintf(f, "%s,%s,%lld,%lld,%lld\n", NOME_TIPO[t], NOME_REGIAO[r],
               (long long)M[t][r].contagem, (long long)M[t][r].soma_atraso,
-              (long long)M[t][r].custo_cent);
+              (long long)M[t][r].custo_reais);
     }
   }
   fclose(f);

@@ -52,7 +52,7 @@ Os dados são **sintéticos e reproduzíveis** (gerador com semente fixa), sem d
 Um arquivo **CSV com cabeçalho e 30 linhas** (6 tipos × 5 regiões), sempre na mesma ordem (tipo, depois região), incluindo as células zeradas:
 
 ```
-tipo,regiao,contagem,soma_atraso,custo_cent
+tipo,regiao,contagem,soma_atraso,custo_reais
 SEM_OCORRENCIA,N,...
 SEM_OCORRENCIA,NE,...
 ...
@@ -65,7 +65,7 @@ ENDERECO_INVALIDO,S,...
 | `regiao` | N, NE, CO, SE ou S |
 | `contagem` | Número de entregas na célula |
 | `soma_atraso` | Soma dos dias de atraso das entregas da célula |
-| `custo_cent` | Custo total da célula, em centavos (inteiro) |
+| `custo_reais` | Custo total da célula, em reais (inteiro) |
 
 Todos os valores são **inteiros**, então a comparação entre versões é por **igualdade exata** (sem tolerância de ponto flutuante). A média de atraso de uma célula, se necessária, é calculada só no final: `soma_atraso / contagem`.
 
@@ -75,8 +75,8 @@ Todos os valores são **inteiros**, então a comparação entre versões é por 
 
 1. **Classificar** o tipo de ocorrência.
 2. **Calcular o atraso:** `atraso = max(0, dias - prazo_dias)`.
-3. **Calcular o custo** em centavos.
-4. **Acumular** `contagem`, `soma_atraso` e `custo_cent` na célula `[tipo][regiao]`.
+3. **Calcular o custo** em reais.
+4. **Acumular** `contagem`, `soma_atraso` e `custo_reais` na célula `[tipo][regiao]`.
 
 ### 6.2 Tipos de ocorrência (6)
 
@@ -116,7 +116,7 @@ Um registro pode cumprir várias condições. A ordem é fixa e igual em todas a
 | RECUSADA | RECUSA_AUSENTE | |
 | ENDERECO_INVALIDO | ENDERECO_INVALIDO | |
 
-### 6.5 Fórmula do custo (inteiro, em centavos)
+### 6.5 Fórmula do custo (inteiro, em reais)
 
 ```
 custo = FIXO[tipo] + POR_KG[tipo] * volume_kg + POR_DIA[tipo] * atraso
@@ -125,18 +125,18 @@ custo = FIXO[tipo] + POR_KG[tipo] * volume_kg + POR_DIA[tipo] * atraso
 | Tipo | FIXO | POR_KG | POR_DIA |
 |---|---|---|---|
 | SEM_OCORRENCIA | 0 | 0 | 0 |
-| ATRASO | 500 | 0 | 300 |
-| AVARIA | 3000 | 400 | 0 |
-| EXTRAVIO | 5000 | 800 | 0 |
-| RECUSA_AUSENTE | 2500 | 100 | 0 |
-| ENDERECO_INVALIDO | 1500 | 0 | 0 |
+| ATRASO | 5 | 0 | 3 |
+| AVARIA | 30 | 4 | 0 |
+| EXTRAVIO | 50 | 8 | 0 |
+| RECUSA_AUSENTE | 25 | 1 | 0 |
+| ENDERECO_INVALIDO | 15 | 0 | 0 |
 
 O atraso é contado em `soma_atraso` em **todos** os tipos, mas só o tipo ATRASO o usa no custo (`POR_DIA`).
 
 ### 6.6 Pseudocódigo (versão sequencial)
 
 ```
-M[6][5] = {contagem: 0, soma_atraso: 0, custo_cent: 0}     // int64
+M[6][5] = {contagem: 0, soma_atraso: 0, custo_reais: 0}     // int64
 
 para cada registro r em entradas:
     t      = classifica(r.status, r.tentativas, r.prazo_dias, r.dias)
@@ -144,7 +144,7 @@ para cada registro r em entradas:
     custo  = FIXO[t] + POR_KG[t] * r.volume_kg + POR_DIA[t] * atraso
     M[t][r.regiao].contagem    += 1
     M[t][r.regiao].soma_atraso += atraso
-    M[t][r.regiao].custo_cent  += custo
+    M[t][r.regiao].custo_reais += custo
 
 escreve_csv(M)
 ```
@@ -153,19 +153,19 @@ escreve_csv(M)
 
 | Caso | Vol. | Prazo | Dias | Tent. | Status | Tipo | Atraso | Custo |
 |---|---|---|---|---|---|---|---|---|
-| Entregue com atraso | 12 | 5 | 8 | 1 | ENTREGUE | ATRASO | 3 | 1400 |
-| Em translado, já atrasada | 6 | 5 | 7 | 1 | EM_TRANSLADO | ATRASO | 2 | 1100 |
+| Entregue com atraso | 12 | 5 | 8 | 1 | ENTREGUE | ATRASO | 3 | 14 |
+| Em translado, já atrasada | 6 | 5 | 7 | 1 | EM_TRANSLADO | ATRASO | 2 | 11 |
 | Em estoque, dentro do prazo | 9 | 6 | 2 | 0 | EM_ESTOQUE | SEM_OCORRENCIA | 0 | 0 |
-| Em estoque, já atrasada | 9 | 4 | 6 | 0 | EM_ESTOQUE | ATRASO | 2 | 1100 |
-| Translado, 3 tentativas | 8 | 5 | 4 | 3 | EM_TRANSLADO | RECUSA_AUSENTE | 0 | 3300 |
-| Avariada com atraso | 10 | 4 | 6 | 1 | AVARIADA | AVARIA | 2 | 7000 |
-| Extraviada | 20 | 6 | 9 | 2 | EXTRAVIADA | EXTRAVIO | 3 | 21000 |
-| Endereço inválido | 5 | 3 | 3 | 1 | ENDERECO_INVALIDO | ENDERECO_INVALIDO | 0 | 1500 |
+| Em estoque, já atrasada | 9 | 4 | 6 | 0 | EM_ESTOQUE | ATRASO | 2 | 11 |
+| Translado, 3 tentativas | 8 | 5 | 4 | 3 | EM_TRANSLADO | RECUSA_AUSENTE | 0 | 33 |
+| Avariada com atraso | 10 | 4 | 6 | 1 | AVARIA | AVARIA | 2 | 70 |
+| Extraviada | 20 | 6 | 9 | 2 | EXTRAVIADA | EXTRAVIO | 3 | 210 |
+| Endereço inválido | 5 | 3 | 3 | 1 | ENDERECO_INVALIDO | ENDERECO_INVALIDO | 0 | 15 |
 | Entregue no prazo | 7 | 5 | 5 | 1 | ENTREGUE | SEM_OCORRENCIA | 0 | 0 |
 
 ### 6.8 Cuidados de implementação
 
-- **Tipos de 64 bits** (`int64_t`) para `contagem`, `soma_atraso` e `custo_cent`. No pior caso um registro custa 45.000 centavos, e com 10⁷ registros o total passa de 4,5·10¹¹, o que estoura 32 bits.
+- **Tipos de 64 bits** (`int64_t`) para `contagem`, `soma_atraso` e `custo_reais`. No pior caso um registro custa R$ 450 (extravio de 50 kg: 50 + 8×50), e com 10⁷ registros o total máximo é R$ 4,5 bilhões, que excede o limite de 32 bits (cerca de 2,1 bilhões) e cabe em `int64_t`.
 - **Nada de média parcial:** guardar soma e contagem, e dividir só no final.
 - **Invariante de conferência:** a soma de `contagem` das 30 células deve ser igual a N.
 
