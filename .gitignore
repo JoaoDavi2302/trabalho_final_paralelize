@@ -1,0 +1,12 @@
+# Binarios compilados
+bin/
+
+# Dados de entrada gerados (regeraveis via `make dados`)
+dados/*.csv
+
+# Saidas geradas pela execucao
+resultados/*.csv
+
+# Arquivos temporarios
+*.o
+*.out
