@@ -6,9 +6,17 @@ dados/*.csv
 !dados/caso_conhecido.csv
 !dados/esperado_conhecido.csv
 
-# Saidas geradas pela execucao
-resultados/*.csv
-saidas_validacao/
+# Saidas geradas pela execucao (Nivel Bronze)
+nivel_bronze/resultados/*.csv
+nivel_bronze/saidas_validacao/
+
+# Nivel Prata: ambiente Python e saidas temporarias de execucao
+nivel_prata/.venv/
+nivel_prata/saidas_tmp/
+__pycache__/
+
+# Pacotes de entrega (montados fora do repositorio)
+*.zip
 
 # Arquivos temporarios
 *.o

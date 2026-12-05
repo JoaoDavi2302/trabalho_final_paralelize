@@ -2,11 +2,14 @@
 
 export LC_NUMERIC=C
 
+# Executa a partir da raiz do repositorio, onde fica o codigo comum aos niveis
+cd "$(dirname "$0")/.." || exit 1
+
 # Configuracoes padrao
 THREADS="${THREADS:-1 2 4 8}"
 REPETICOES="${REPETICOES:-3}"
 DIR_DADOS="dados"
-DIR_SAIDAS="saidas_validacao"
+DIR_SAIDAS="nivel_bronze/saidas_validacao"
 BIN_GERA="bin/gera_csv"
 BIN_SEQ="bin/sequencial"
 BIN_OMP="bin/openmp"
@@ -47,7 +50,7 @@ compila() {
         precisa=1
     else
         local arq
-        for arq in src/processamento/ocorrencias_par.c src/processamento/entrada.c src/processamento/ocorrencias.c include/entrada.h include/ocorrencias.h include/generate_data.h; do
+        for arq in nivel_bronze/src/ocorrencias_par.c src/comum/entrada.c src/comum/ocorrencias.c include/entrada.h include/ocorrencias.h include/generate_data.h; do
             if [ "$arq" -nt "$BIN_OMP" ]; then
                 precisa=1
                 break
@@ -56,7 +59,7 @@ compila() {
     fi
     if [ "$precisa" -eq 1 ]; then
         mkdir -p bin
-        if ! gcc -O2 -Wall -Wextra -fopenmp -Iinclude -o "$BIN_OMP" src/processamento/ocorrencias_par.c src/processamento/entrada.c src/processamento/ocorrencias.c; then
+        if ! gcc -O2 -Wall -Wextra -fopenmp -Iinclude -o "$BIN_OMP" nivel_bronze/src/ocorrencias_par.c src/comum/entrada.c src/comum/ocorrencias.c; then
             echo "Erro: falha ao compilar versao OpenMP." >&2
             exit 1
         fi
