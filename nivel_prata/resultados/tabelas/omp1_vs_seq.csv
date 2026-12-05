@@ -1,0 +1,4 @@
+versao,entrada,registros,mediana_seq_s,mediana_omp1_s,razao_omp1_seq,sobrecusto_pct
+omp,pequeno,10000,0.000077,0.000084,1.0909,9.09
+omp,medio,1000000,0.007783,0.008053,1.0347,3.47
+omp,grande,10000000,0.077941,0.079913,1.0253,2.53
