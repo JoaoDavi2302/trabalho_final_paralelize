@@ -1,0 +1,59 @@
+# Ambiente de execucao - Nivel Prata
+Data da coleta: 2026-12-05 13:34:41 -03
+
+## Equipamento
+sys_vendor: ASUS
+product_name: System Product Name
+product_version: System Version
+
+## Processador (lscpu)
+Architecture:                            x86_64
+CPU(s):                                  12
+Model name:                              AMD Ryzen 5 5600GT with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      84%
+CPU max MHz:                             4668.7500
+CPU min MHz:                             421.8750
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                3 MiB (6 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+
+## Governor de frequencia / boost
+scaling_governor (cpu0): powersave
+scaling_driver (cpu0): amd-pstate-epp
+energy_performance_preference (cpu0): balance_performance
+boost: 1
+
+## Memoria
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       4.8Gi       4.8Gi       548Mi       6.1Gi        10Gi
+Swap:          8.0Gi          0B       8.0Gi
+MemTotal:       16158228 kB
+
+## Sistema operacional
+Linux 7.1.8-arch1-3 x86_64 GNU/Linux
+PRETTY_NAME="Arch Linux"
+BUILD_ID=rolling
+
+## Compilador
+gcc (GCC) 16.2.1 20260810
+libgomp: /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgomp.so
+_OPENMP: 202111
+
+## Flags de compilacao (Makefile)
+CFLAGS   = -O2 -Wall -Wextra -Iinclude
+OMPFLAGS = -fopenmp
+
+## Variaveis OpenMP no ambiente
+(nenhuma definida; padrao do libgomp)
+
+## Python (analise)
+Python 3.14.7
+matplotlib 3.11.2
+
+## Carga do sistema no momento da coleta
+ 13:34:41 up  1:55,  0 users,  load average: 0,67, 1,01, 0,64
