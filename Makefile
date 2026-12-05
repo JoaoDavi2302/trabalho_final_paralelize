@@ -15,18 +15,20 @@ PRATA    = nivel_prata
 BIN_DIR  = bin
 DATA_DIR = dados
 
-BIN_GERA = $(BIN_DIR)/gera_csv
-BIN_SEQ  = $(BIN_DIR)/sequencial
-BIN_OMP  = $(BIN_DIR)/openmp
+BIN_GERA    = $(BIN_DIR)/gera_csv
+BIN_SEQ     = $(BIN_DIR)/sequencial
+BIN_OMP     = $(BIN_DIR)/openmp
+BIN_OMP_REV = $(BIN_DIR)/openmp_rev
 
 COMUM_SRC = $(SRC_COM)/entrada.c $(SRC_COM)/ocorrencias.c
 COMUM_INC = $(INC_DIR)/entrada.h $(INC_DIR)/ocorrencias.h $(INC_DIR)/generate_data.h
 
-all: $(BIN_GERA) $(BIN_SEQ) $(BIN_OMP)
+all: $(BIN_GERA) $(BIN_SEQ) $(BIN_OMP) $(BIN_OMP_REV)
 
 gera_csv: $(BIN_GERA)
 sequencial: $(BIN_SEQ)
 openmp: $(BIN_OMP)
+openmp_rev: $(BIN_OMP_REV)
 
 $(BIN_DIR):
 	mkdir -p $@
@@ -43,6 +45,10 @@ $(BIN_SEQ): $(SRC_SEQ)/ocorrencias_seq.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
 $(BIN_OMP): $(BRONZE)/src/ocorrencias_par.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
 	$(CC) $(CFLAGS) $(OMPFLAGS) -o $@ $(BRONZE)/src/ocorrencias_par.c $(COMUM_SRC)
 
+# Versao OpenMP revisada (Nivel Prata)
+$(BIN_OMP_REV): $(PRATA)/implementacao/ocorrencias_par_rev.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
+	$(CC) $(CFLAGS) $(OMPFLAGS) -o $@ $(PRATA)/implementacao/ocorrencias_par_rev.c $(COMUM_SRC)
+
 # Gera os tres arquivos de entrada com a semente 42
 dados: $(BIN_GERA)
 	mkdir -p $(DATA_DIR)
@@ -54,7 +60,11 @@ dados: $(BIN_GERA)
 valida: all
 	./$(BRONZE)/valida.sh
 
+# Validacao do Nivel Prata (sequencial x OpenMP revisada)
+valida_rev: all
+	./$(PRATA)/benchmark/valida_rev.sh
+
 clean:
 	rm -rf $(BIN_DIR) $(BRONZE)/resultados/saida_*.csv
 
-.PHONY: all gera_csv sequencial openmp dados valida clean
+.PHONY: all gera_csv sequencial openmp openmp_rev dados valida valida_rev clean

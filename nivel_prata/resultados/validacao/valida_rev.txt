@@ -1,0 +1,23 @@
+entrada              threads  resultado
+caso_conhecido.csv   1        OK
+caso_conhecido.csv   2        OK
+caso_conhecido.csv   4        OK
+caso_conhecido.csv   8        OK
+pequeno.csv          1        OK
+pequeno.csv          2        OK
+pequeno.csv          4        OK
+pequeno.csv          8        OK
+nao_divisivel.csv    1        OK
+nao_divisivel.csv    2        OK
+nao_divisivel.csv    4        OK
+nao_divisivel.csv    8        OK
+medio.csv            1        OK
+medio.csv            2        OK
+medio.csv            4        OK
+medio.csv            8        OK
+grande.csv           1        OK
+grande.csv           2        OK
+grande.csv           4        OK
+grande.csv           8        OK
+
+Resumo (openmp_rev): 20 configuracoes, 0 falhas
