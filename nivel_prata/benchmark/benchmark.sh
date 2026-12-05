@@ -73,6 +73,7 @@ executa() {
     local versao="$1" entrada="$2" t="$3" rep="$4"
     local bin rot arq saida err tempo valid
     bin=$(binario "$versao")
+    [[ "$bin" != /* ]] && bin="./$bin"
     rot=$(rotulo "$versao")
     # a versao sequencial e sempre registrada com 1 thread
     [ "$rot" = "seq" ] && t=1
@@ -82,9 +83,9 @@ executa() {
 
     rm -f "$saida"
     if [ "$rot" = "seq" ]; then
-        "./$bin" "$arq" "$saida" 2>"$err"
+        "$bin" "$arq" "$saida" 2>"$err"
     else
-        "./$bin" "$arq" "$saida" "$t" 2>"$err"
+        "$bin" "$arq" "$saida" "$t" 2>"$err"
     fi
     local status=$?
     tempo=$(extrai_tempo "$err")

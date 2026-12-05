@@ -14,7 +14,7 @@
 #include <string.h>
 
 #ifndef CHUNK_SIZE
-#define CHUNK_SIZE 16384
+#define CHUNK_SIZE 65536
 #endif
 
 // Percorre as n entregas em paralelo e acumula o resultado na matriz M, que ja
