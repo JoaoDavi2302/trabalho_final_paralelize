@@ -23,7 +23,8 @@ nivel_prata/
 │   └── analisa.py                     # Cálculo de mediana/speedup/eficiência, tabelas e gráficos
 └── resultados/                        # Separado da implementação e dos scripts
     ├── ambiente.txt                   # Registro completo de hardware, SO, GCC, flags e governor
-    ├── validacao/valida_rev.txt       # Log de validação de openmp_rev
+    ├── validacao/valida_rev.txt       # Log de validação de openmp_rev (CHUNK_SIZE=65536)
+    ├── validacao/valida_rev_c3.txt    # Log de validação complementar com CHUNK_SIZE=3
     ├── brutos/                        # Tabela 1: principal.csv, piloto_chunk.csv, comparacao.csv
     ├── tabelas/                       # Tabela 2, omp1_vs_seq, piloto_chunk e comparacao (.csv e .md)
     └── graficos/                      # Gráficos PNG gerados pelo analisa.py
@@ -80,6 +81,12 @@ Verifica igualdade exata (`cmp`) contra a versão sequencial e contra `dados/esp
 
 ```bash
 ./nivel_prata/benchmark/valida_rev.sh --grande | tee nivel_prata/resultados/validacao/valida_rev.txt
+```
+
+Para exercitar múltiplos blocos concorrentes também nas entradas menores (`caso_conhecido`, `pequeno` e `nao_divisivel`, cujos tamanhos são inferiores ao padrão `CHUNK_SIZE = 65536`), a revalidação é repetida com `CHUNK_SIZE = 3`:
+
+```bash
+CHUNK_SIZE=3 ./nivel_prata/benchmark/valida_rev.sh | tee nivel_prata/resultados/validacao/valida_rev_c3.txt
 ```
 
 ### 3. Piloto de tamanho de bloco (`schedule(dynamic, C)`)
