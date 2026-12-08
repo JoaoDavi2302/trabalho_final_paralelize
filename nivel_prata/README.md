@@ -2,11 +2,22 @@
 
 - **Integrantes:** João Davi Costa de Souza, Khey Niwa, Henrique Mascarenhas dos Prazeres da Silva
 - **Disciplina:** Programação Paralela
-- **Escopo deste diretório:** experimentação, otimização (`ocorrencias_par_rev.c`), scripts de benchmark/análise e resultados (tabelas, medições brutas e gráficos). A versão OpenMP inicial permanece preservada em `nivel_bronze/src/ocorrencias_par.c` (e na tag git `nivel-bronze`).
+- **Escopo deste diretório:** experimentação, otimização (`ocorrencias_par_rev.c`), scripts de benchmark/análise e resultados (tabelas, medições brutas, logs de validação e gráficos). A versão OpenMP inicial permanece preservada intacta em `nivel_bronze/src/ocorrencias_par.c`.
+
+## Ambiente experimental utilizado
+
+Registro completo em [`nivel_prata/resultados/ambiente.txt`](resultados/ambiente.txt):
+
+- **Processador:** AMD Ryzen 5 5600GT with Radeon Graphics (`6` núcleos físicos / `12` threads lógicas com SMT)
+- **Memória RAM:** 16 GB (`16.158.228 kB`, exibido como `15 GiB` em `free -h`)
+- **Sistema operacional:** Arch Linux (kernel `Linux 7.1.8-arch1-3 x86_64`)
+- **Compilador e runtime:** `gcc (GCC) 16.2.1 20260810`, `libgomp` (`_OPENMP = 202111`)
+- **Flags de compilação:** `-O2 -Wall -Wextra -Iinclude` (acrescido de `-fopenmp` nas versões OpenMP)
+- **Análise e gráficos:** Python 3.14.7 + `matplotlib 3.11.2`
 
 ## Estrutura
 
-Todos os comandos devem ser executados **na raiz do repositório**.
+Todos os comandos devem ser executados **na raiz do projeto**.
 
 ```text
 nivel_prata/
@@ -36,6 +47,14 @@ nivel_prata/
 
 ```bash
 make
+```
+
+Execução direta dos binários (após gerar os dados):
+
+```bash
+./bin/sequencial dados/grande.csv saida_seq.csv
+./bin/openmp     dados/grande.csv saida_omp.csv 8
+./bin/openmp_rev dados/grande.csv saida_rev.csv 8
 ```
 
 2. Gerar as três entradas sintéticas (semente `42`: `pequeno.csv` com 10.000, `medio.csv` com 1.000.000 e `grande.csv` com 10.000.000 registros):

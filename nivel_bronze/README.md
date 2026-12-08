@@ -29,7 +29,7 @@ A especificação completa do problema está em `docs/cenario_matriz_ocorrencias
 
 ## Estrutura do projeto
 
-> **Reorganização (Nível Prata):** o repositório passou a abrigar os dois níveis. O código comum (gerador, leitura, regras e versão sequencial) foi movido para a raiz do repositório e o que é exclusivo do Bronze ficou em `nivel_bronze/`. O conteúdo dos fontes não foi alterado; o estado original da entrega está preservado na tag git `nivel-bronze`. Todos os comandos abaixo são executados **na raiz do repositório**.
+> **Reorganização (Nível Prata):** o projeto passou a abrigar os dois níveis. O código comum (gerador, leitura, regras e versão sequencial) foi movido para a raiz e o que é exclusivo do Bronze ficou em `nivel_bronze/`. O conteúdo dos fontes não foi alterado e a versão OpenMP inicial permanece preservada intacta em `nivel_bronze/src/ocorrencias_par.c`. Todos os comandos abaixo são executados **na raiz do projeto**.
 
 ```text
 <raiz do repositório>/

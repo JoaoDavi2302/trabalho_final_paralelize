@@ -28,15 +28,20 @@ A raiz guarda o que é **comum** a todos os níveis. Cada nível tem uma pasta p
 | `bin/openmp` | `nivel_bronze/src/ocorrencias_par.c` | Bronze (OpenMP inicial) |
 | `bin/openmp_rev` | `nivel_prata/implementacao/ocorrencias_par_rev.c` | Prata (OpenMP revisada) |
 
-O estado original da entrega do Bronze está preservado na tag git `nivel-bronze`.
+A versão OpenMP inicial do Nível Bronze permanece preservada intacta em `nivel_bronze/src/ocorrencias_par.c` (`bin/openmp`), enquanto a versão OpenMP revisada do Nível Prata está em `nivel_prata/implementacao/ocorrencias_par_rev.c` (`bin/openmp_rev`).
 
 ## Uso rápido
 
+Todos os comandos abaixo devem ser executados na raiz do projeto:
+
 ```bash
-make            # compila tudo
+make            # compila gera_csv, sequencial, openmp e openmp_rev em bin/
 make dados      # gera dados/pequeno.csv, medio.csv e grande.csv (semente 42)
 make valida     # validação do Bronze (sequencial x OpenMP inicial)
+make valida_rev # revalidação do Prata (sequencial x OpenMP revisada)
 ```
+
+Os comandos completos do Nível Prata (ambiente, benchmarks, piloto de bloco, comparação oficial, revalidação com `CHUNK_SIZE=3` e geração de tabelas/gráficos) estão documentados em [`nivel_prata/README.md`](nivel_prata/README.md).
 
 Detalhes de cada nível:
 
