@@ -15,6 +15,10 @@ nivel_prata/.venv/
 nivel_prata/saidas_tmp/
 __pycache__/
 
+# Nivel Ouro: saidas de execucao e validacao
+nivel_ouro/resultados/*.csv
+nivel_ouro/saidas_validacao/
+
 # Pacotes de entrega (montados fora do repositorio)
 *.zip
 
