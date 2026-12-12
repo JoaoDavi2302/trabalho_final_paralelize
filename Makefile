@@ -13,6 +13,7 @@ SRC_SEQ  = src/sequencial
 BRONZE   = nivel_bronze
 PRATA    = nivel_prata
 OURO     = nivel_ouro
+DIAMANTE = nivel_diamante
 
 BIN_DIR  = bin
 DATA_DIR = dados
@@ -22,6 +23,7 @@ BIN_SEQ     = $(BIN_DIR)/sequencial
 BIN_OMP     = $(BIN_DIR)/openmp
 BIN_OMP_REV = $(BIN_DIR)/openmp_rev
 BIN_MPI     = $(BIN_DIR)/openmpi
+BIN_MPI_REV = $(BIN_DIR)/openmpi_rev
 
 COMUM_SRC = $(SRC_COM)/entrada.c $(SRC_COM)/ocorrencias.c
 COMUM_INC = $(INC_DIR)/entrada.h $(INC_DIR)/ocorrencias.h $(INC_DIR)/generate_data.h
@@ -33,6 +35,7 @@ sequencial: $(BIN_SEQ)
 openmp: $(BIN_OMP)
 openmp_rev: $(BIN_OMP_REV)
 openmpi: $(BIN_MPI)
+openmpi_rev: $(BIN_MPI_REV)
 
 $(BIN_DIR):
 	mkdir -p $@
@@ -57,6 +60,10 @@ $(BIN_OMP_REV): $(PRATA)/implementacao/ocorrencias_par_rev.c $(COMUM_SRC) $(COMU
 $(BIN_MPI): $(OURO)/src/ocorrencias_mpi.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
 	$(MPICC) $(CFLAGS) -o $@ $(OURO)/src/ocorrencias_mpi.c $(COMUM_SRC)
 
+# Versao OpenMPI revisada (Nivel Diamante)
+$(BIN_MPI_REV): $(DIAMANTE)/implementacao/ocorrencias_mpi_rev.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
+	$(MPICC) $(CFLAGS) -o $@ $(DIAMANTE)/implementacao/ocorrencias_mpi_rev.c $(COMUM_SRC)
+
 # Gera os tres arquivos de entrada com a semente 42
 dados: $(BIN_GERA)
 	mkdir -p $(DATA_DIR)
@@ -76,7 +83,11 @@ valida_rev: all
 valida_mpi: $(BIN_GERA) $(BIN_SEQ) $(BIN_MPI)
 	./$(OURO)/valida_mpi.sh
 
+# Validacao do Nivel Diamante (sequencial x OpenMPI revisada)
+valida_mpi_rev: $(BIN_GERA) $(BIN_SEQ) $(BIN_MPI_REV)
+	./$(DIAMANTE)/benchmark/valida_mpi_rev.sh
+
 clean:
 	rm -rf $(BIN_DIR) $(BRONZE)/resultados/saida_*.csv $(OURO)/resultados/saida_*.csv
 
-.PHONY: all gera_csv sequencial openmp openmp_rev openmpi dados valida valida_rev valida_mpi clean
+.PHONY: all gera_csv sequencial openmp openmp_rev openmpi openmpi_rev dados valida valida_rev valida_mpi valida_mpi_rev clean

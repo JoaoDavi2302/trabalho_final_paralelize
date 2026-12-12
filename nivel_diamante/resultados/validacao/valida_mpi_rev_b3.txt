@@ -1,0 +1,20 @@
+Revalidacao complementar: BLOCO_POR_RANK=3 | procs=[1 2 4] | reps=3
+entrada              procs    resultado  tempo (media 3x)
+caso_conhecido.csv   seq      OK         0.000001 s
+caso_conhecido.csv   1        OK         0.000004 s
+caso_conhecido.csv   2        OK         0.000013 s
+caso_conhecido.csv   4        OK         0.000108 s
+pequeno.csv          seq      OK         0.000272 s
+pequeno.csv          1        OK         0.000191 s
+pequeno.csv          2        OK         0.000321 s
+pequeno.csv          4        OK         0.000335 s
+nao_divisivel.csv    seq      OK         0.000134 s
+nao_divisivel.csv    1        OK         0.000249 s
+nao_divisivel.csv    2        OK         0.000412 s
+nao_divisivel.csv    4        OK         0.000326 s
+medio.csv            seq      OK         0.011298 s
+medio.csv            1        OK         0.023060 s
+medio.csv            2        OK         0.029886 s
+medio.csv            4        OK         0.030644 s
+
+Resumo: 16 configuracoes testadas, 0 falhas

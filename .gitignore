@@ -19,6 +19,11 @@ __pycache__/
 nivel_ouro/resultados/*.csv
 nivel_ouro/saidas_validacao/
 
+# Nivel Diamante: ambiente Python, binarios auxiliares e saidas temporarias
+nivel_diamante/.venv/
+nivel_diamante/saidas_tmp/
+nivel_diamante/diagnostico/openmpi_diag
+
 # Pacotes de entrega (montados fora do repositorio)
 *.zip
 

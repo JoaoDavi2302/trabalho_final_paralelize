@@ -1,0 +1,76 @@
+# Ambiente de execucao - Nivel Diamante (OpenMPI)
+Data da coleta: 2026-12-11 19:45:54 -03
+
+## Equipamento
+sys_vendor: LENOVO
+product_name: 20L6SAT500
+product_version: ThinkPad T480
+
+## Processador (lscpu)
+Architecture:                            x86_64
+CPU(s):                                  8
+Model name:                              Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+CPU(s) scaling MHz:                      60%
+CPU max MHz:                             3600.0000
+CPU min MHz:                             400.0000
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                1 MiB (4 instances)
+L3 cache:                                6 MiB (1 instance)
+NUMA node(s):                            1
+
+## Nota de topologia e suporte a 8 processos (SMT)
+Nucleos fisicos detectados: 4
+Threads logicas (CPUs) detectadas: 8
+Observacao: a CPU possui 4 nucleos fisicos e 8 threads logicas (SMT/Hyper-Threading).
+Por padrao, o OpenMPI 5 (PRRTE) limita slots aos 4 nucleos fisicos.
+Para p in {1, 2, 4}, usa-se mpirun -np <p> (mapeamento padrao por nucleo fisico).
+Para p = 8, usa-se mpirun --use-hwthread-cpus -np 8, utilizando as 8 threads logicas (SMT) sobre 4 nucleos fisicos.
+
+## Governor de frequencia / boost
+scaling_governor (cpu0): powersave
+scaling_driver (cpu0): intel_pstate
+energy_performance_preference (cpu0): balance_performance
+
+## Memoria
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.4Gi       209Mi       673Mi       4.5Gi       4.2Gi
+Swap:             0B          0B          0B
+MemTotal:        8005712 kB
+
+## Sistema operacional
+Linux 6.18.60_1 x86_64 GNU/Linux
+ID="void"
+PRETTY_NAME="Void Linux"
+
+## Compilador e OpenMPI
+gcc (GCC) 14.2.1 20250405
+cc (GCC) 14.2.1 20250405
+mpicc --showme: cc -I/usr/include -Wl,-rpath -Wl,/usr/lib64 -Wl,--enable-new-dtags -lmpi
+mpirun (Open MPI) 5.0.11
+Open MPI v5.0.11
+
+
+## Flags de compilacao (Makefile)
+CC     = gcc
+MPICC  = mpicc
+CFLAGS = -O2 -Wall -Wextra -Iinclude
+
+## Comandos exatos de compilacao e execucao (Desafio 1)
+Compilacao sequencial: gcc -O2 -Wall -Wextra -Iinclude -o bin/sequencial src/sequencial/ocorrencias_seq.c src/comum/entrada.c src/comum/ocorrencias.c
+Compilacao OpenMPI:    mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi nivel_ouro/src/ocorrencias_mpi.c src/comum/entrada.c src/comum/ocorrencias.c
+Execucao sequencial:   ./bin/sequencial dados/<entrada>.csv <saida.csv>
+Execucao OpenMPI p<=4: mpirun -np <p> ./bin/openmpi dados/<entrada>.csv <saida.csv>
+Execucao OpenMPI p=8:  mpirun --use-hwthread-cpus -np 8 ./bin/openmpi dados/<entrada>.csv <saida.csv>
+
+## Variaveis OpenMPI / PMIx / PRTE no ambiente
+(nenhuma definida; padrao do OpenMPI)
+
+## Python (analise)
+Python 3.14.8
+
+## Carga do sistema no momento da coleta
+ 19:45:54 up 1 day, 54 min,  0 users,  load average: 0.42, 0.88, 0.79
