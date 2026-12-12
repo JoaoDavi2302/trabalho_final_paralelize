@@ -26,6 +26,7 @@ nivel_diamante/diagnostico/openmpi_diag
 
 # Pacotes de entrega (montados fora do repositorio)
 *.zip
+*.tar.gz
 
 # Arquivos temporarios
 *.o

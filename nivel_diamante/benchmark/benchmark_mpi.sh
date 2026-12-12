@@ -43,8 +43,8 @@ FALHAS=0
 EXECUCOES=0
 
 # Detecta nucleos fisicos para decidir quando habilitar --use-hwthread-cpus (SMT)
-N_CORES=$(lscpu -p=CORE 2>/dev/null | grep -v '^#' | sort -u | wc -l)
-[ -z "$N_CORES" ] || [ "$N_CORES" -lt 1 ] && N_CORES=4
+N_CORES=$(lscpu -p=SOCKET,CORE 2>/dev/null | grep -v '^#' | sort -u | wc -l)
+[ -z "$N_CORES" ] || [ "$N_CORES" -lt 1 ] && N_CORES=$(nproc 2>/dev/null || echo 4)
 
 mkdir -p "$DIR_TMP" "$(dirname "$SAIDA")"
 
@@ -52,6 +52,8 @@ mkdir -p "$DIR_TMP" "$(dirname "$SAIDA")"
 binario() {
     case "$1" in
         seq) echo "bin/sequencial" ;;
+        omp) echo "bin/openmp" ;;
+        omp_rev) echo "bin/openmp_rev" ;;
         mpi) echo "bin/openmpi" ;;
         mpi_rev) echo "bin/openmpi_rev" ;;
         *=*) echo "${1#*=}" ;;
@@ -89,6 +91,8 @@ executa() {
     rm -f "$saida"
     if [ "$rot" = "seq" ]; then
         "$bin" "$arq" "$saida" 2>"$err"
+    elif [ "$rot" = "omp" ] || [ "$rot" = "omp_rev" ]; then
+        "$bin" "$arq" "$saida" "$p" 2>"$err"
     else
         if [ "$p" -gt "$N_CORES" ]; then
             mpirun --use-hwthread-cpus -np "$p" "$bin" "$arq" "$saida" 2>"$err"
