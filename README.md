@@ -28,12 +28,12 @@ A raiz guarda o que é **comum** a todos os níveis. Cada nível tem uma pasta p
 | `bin/gera_csv` | `src/geracao/` | comum |
 | `bin/sequencial` | `src/sequencial/ocorrencias_seq.c` | comum (referência) |
 | `bin/openmp` | `nivel_bronze/src/ocorrencias_par.c` | Bronze (OpenMP inicial) |
-| `bin/openmp_rev` | `nivel_prata/implementacao/ocorrencias_par_rev.c` | Prata (OpenMP revisada) |
+| `bin/openmp_rev` | `nivel_prata/src/ocorrencias_par_rev.c` | Prata (OpenMP revisada) |
 | `bin/openmpi` | `nivel_ouro/src/ocorrencias_mpi.c` | Ouro (OpenMPI inicial) |
-| `bin/openmpi_rev` | `nivel_diamante/implementacao/ocorrencias_mpi_rev.c` | Diamante (OpenMPI revisada) |
-| `bin/openmpi_diag` | `nivel_diamante/implementacao/ocorrencias_mpi_diag.c` | Diamante (diagnóstico por fases) |
+| `bin/openmpi_rev` | `nivel_diamante/src/ocorrencias_mpi_rev.c` | Diamante (OpenMPI revisada) |
+| `bin/openmpi_diag` | `nivel_diamante/src/ocorrencias_mpi_diag.c` | Diamante (diagnóstico por fases) |
 
-As versões iniciais do Nível Bronze (`nivel_bronze/src/ocorrencias_par.c`) e do Nível Ouro (`nivel_ouro/src/ocorrencias_mpi.c`) permanecem preservadas intactas, enquanto as versões revisadas residem em `nivel_prata/implementacao/ocorrencias_par_rev.c` (`bin/openmp_rev`) e `nivel_diamante/implementacao/ocorrencias_mpi_rev.c` (`bin/openmpi_rev`).
+As versões iniciais do Nível Bronze (`nivel_bronze/src/ocorrencias_par.c`) e do Nível Ouro (`nivel_ouro/src/ocorrencias_mpi.c`) permanecem preservadas intactas, enquanto as versões revisadas residem em `nivel_prata/src/ocorrencias_par_rev.c` (`bin/openmp_rev`) e `nivel_diamante/src/ocorrencias_mpi_rev.c` (`bin/openmpi_rev`).
 
 ## Uso rápido
 

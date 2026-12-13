@@ -13,7 +13,7 @@ nivel_diamante/
 ├── README.md                                  # Este documento (ambiente, estrutura e reprodução)
 ├── docs/
 │   └── relatorio_diamante.md                  # Relatório consolidado oficial (Desafios 1 a 5)
-├── implementacao/
+├── src/
 │   ├── ocorrencias_mpi_rev.c                  # OpenMPI revisada (chunked MPI_Scatterv, BLOCO_POR_RANK=65536)
 │   └── ocorrencias_mpi_diag.c                 # Cópia diagnóstica isolada para breakdown por fase (Desafio 2)
 ├── benchmark/

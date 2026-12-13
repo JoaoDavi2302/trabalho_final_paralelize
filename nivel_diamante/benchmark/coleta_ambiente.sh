@@ -76,10 +76,10 @@ N_CPUS=$(nproc 2>/dev/null || echo "$N_CORES")
 
     secao "Comandos exatos de compilacao e execucao"
     echo "Compilacao sequencial:   gcc -O2 -Wall -Wextra -Iinclude -o bin/sequencial src/sequencial/ocorrencias_seq.c src/comum/entrada.c src/comum/ocorrencias.c"
-    echo "Compilacao OpenMP rev.:  gcc -O2 -Wall -Wextra -Iinclude -fopenmp -o bin/openmp_rev nivel_prata/implementacao/ocorrencias_par_rev.c src/comum/entrada.c src/comum/ocorrencias.c"
+    echo "Compilacao OpenMP rev.:  gcc -O2 -Wall -Wextra -Iinclude -fopenmp -o bin/openmp_rev nivel_prata/src/ocorrencias_par_rev.c src/comum/entrada.c src/comum/ocorrencias.c"
     echo "Compilacao OpenMPI ini.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi nivel_ouro/src/ocorrencias_mpi.c src/comum/entrada.c src/comum/ocorrencias.c"
-    echo "Compilacao OpenMPI rev.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_rev nivel_diamante/implementacao/ocorrencias_mpi_rev.c src/comum/entrada.c src/comum/ocorrencias.c"
-    echo "Compilacao diagnostico:  mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_diag nivel_diamante/implementacao/ocorrencias_mpi_diag.c src/comum/entrada.c src/comum/ocorrencias.c"
+    echo "Compilacao OpenMPI rev.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_rev nivel_diamante/src/ocorrencias_mpi_rev.c src/comum/entrada.c src/comum/ocorrencias.c"
+    echo "Compilacao diagnostico:  mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_diag nivel_diamante/src/ocorrencias_mpi_diag.c src/comum/entrada.c src/comum/ocorrencias.c"
     echo "Execucao sequencial:     ./bin/sequencial dados/<entrada>.csv <saida.csv>"
     echo "Execucao OpenMP rev.:    ./bin/openmp_rev dados/<entrada>.csv <saida.csv> <threads>"
     if [ "$N_CORES" -ge 8 ]; then

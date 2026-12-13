@@ -134,7 +134,7 @@ Fonte: `brutos/diagnostico_fases.csv` (`18/18 OK`) e `tabelas/diagnostico_fases.
 ## 5. Desafio 3 e Desafio 4 — Otimização em Blocos (`ocorrencias_mpi_rev.c`) e Comparação Controlada
 
 ### 5.1 Alteração isolada proposta (Desafio 3)
-Preservando intacto `nivel_ouro/src/ocorrencias_mpi.c`, implementou-se `nivel_diamante/implementacao/ocorrencias_mpi_rev.c` (`bin/openmpi_rev`) com **uma única mudança arquitetural**:
+Preservando intacto `nivel_ouro/src/ocorrencias_mpi.c`, implementou-se `nivel_diamante/src/ocorrencias_mpi_rev.c` (`bin/openmpi_rev`) com **uma única mudança arquitetural**:
 - Substituição do `MPI_Scatterv` único de `15–60 MB/rank` por **distribuição em blocos (*chunked* `MPI_Scatterv`)** com `BLOCO_POR_RANK = 65536` registros (`768 KiB/rank`; `1,5 MiB` em `p=2`, `3 MiB` em `p=4` e `6 MiB` em `p=8`, cabendo integralmente na cache L3 de `32 MiB`).
 - Buffer `v_local` pequeno (`768 KiB`) alocado **uma única vez** por rank e reutilizado aquecido em cache em todas as rodadas (eliminando a enxurrada de *page faults* de `15–60 MB`), mantendo `MPI_IN_PLACE` no `rank 0` (zero cópia extra).
 - Acumulação incremental na mesma `M_local[6][5]` (`720 B` em L1) e **um único `MPI_Reduce`** ao final.

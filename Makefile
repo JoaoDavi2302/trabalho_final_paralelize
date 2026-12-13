@@ -55,20 +55,20 @@ $(BIN_OMP): $(BRONZE)/src/ocorrencias_par.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DI
 	$(CC) $(CFLAGS) $(OMPFLAGS) -o $@ $(BRONZE)/src/ocorrencias_par.c $(COMUM_SRC)
 
 # Versao OpenMP revisada (Nivel Prata)
-$(BIN_OMP_REV): $(PRATA)/implementacao/ocorrencias_par_rev.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
-	$(CC) $(CFLAGS) $(OMPFLAGS) -o $@ $(PRATA)/implementacao/ocorrencias_par_rev.c $(COMUM_SRC)
+$(BIN_OMP_REV): $(PRATA)/src/ocorrencias_par_rev.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
+	$(CC) $(CFLAGS) $(OMPFLAGS) -o $@ $(PRATA)/src/ocorrencias_par_rev.c $(COMUM_SRC)
 
 # Versao OpenMPI (Nivel Ouro)
 $(BIN_MPI): $(OURO)/src/ocorrencias_mpi.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
 	$(MPICC) $(CFLAGS) -o $@ $(OURO)/src/ocorrencias_mpi.c $(COMUM_SRC)
 
 # Versao OpenMPI revisada (Nivel Diamante)
-$(BIN_MPI_REV): $(DIAMANTE)/implementacao/ocorrencias_mpi_rev.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
-	$(MPICC) $(CFLAGS) -o $@ $(DIAMANTE)/implementacao/ocorrencias_mpi_rev.c $(COMUM_SRC)
+$(BIN_MPI_REV): $(DIAMANTE)/src/ocorrencias_mpi_rev.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
+	$(MPICC) $(CFLAGS) -o $@ $(DIAMANTE)/src/ocorrencias_mpi_rev.c $(COMUM_SRC)
 
 # Versao OpenMPI diagnostica por fases (Nivel Diamante)
-$(BIN_MPI_DIAG): $(DIAMANTE)/implementacao/ocorrencias_mpi_diag.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
-	$(MPICC) $(CFLAGS) -o $@ $(DIAMANTE)/implementacao/ocorrencias_mpi_diag.c $(COMUM_SRC)
+$(BIN_MPI_DIAG): $(DIAMANTE)/src/ocorrencias_mpi_diag.c $(COMUM_SRC) $(COMUM_INC) | $(BIN_DIR)
+	$(MPICC) $(CFLAGS) -o $@ $(DIAMANTE)/src/ocorrencias_mpi_diag.c $(COMUM_SRC)
 
 # Gera os tres arquivos de entrada com a semente 42
 dados: $(BIN_GERA)

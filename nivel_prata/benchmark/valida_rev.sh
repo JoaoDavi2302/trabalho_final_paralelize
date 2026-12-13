@@ -23,7 +23,7 @@ if [ -n "$CHUNK_SIZE" ]; then
     BIN_REV="$TMP/openmp_rev_c${CHUNK_SIZE}"
     ROTULO="openmp_rev, CHUNK_SIZE=${CHUNK_SIZE}"
     gcc -O2 -Wall -Wextra -Iinclude -fopenmp -DCHUNK_SIZE="$CHUNK_SIZE" \
-        -o "$BIN_REV" nivel_prata/implementacao/ocorrencias_par_rev.c \
+        -o "$BIN_REV" nivel_prata/src/ocorrencias_par_rev.c \
         src/comum/entrada.c src/comum/ocorrencias.c \
         || { echo "Erro: falha na compilacao com CHUNK_SIZE=$CHUNK_SIZE." >&2; exit 1; }
 fi

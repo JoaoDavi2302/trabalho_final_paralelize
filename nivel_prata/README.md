@@ -24,7 +24,7 @@ nivel_prata/
 ├── README.md                          # Este documento (comandos e reprodução)
 ├── docs/
 │   └── requisitos_nivel_prata.md      # Contexto e protocolo experimental
-├── implementacao/
+├── src/
 │   └── ocorrencias_par_rev.c          # Versão OpenMP revisada (schedule dynamic, CHUNK_SIZE=65536)
 ├── benchmark/
 │   ├── requirements.txt               # Dependência Python (matplotlib>=3.8)
@@ -115,7 +115,7 @@ Avaliação exploratória na entrada `grande` com `8` threads para `C` em `{1024
 ```bash
 for c in 1024 4096 16384 65536 262144; do
   gcc -O2 -Wall -Wextra -Iinclude -fopenmp -DCHUNK_SIZE=$c \
-    -o /tmp/omp_c$c nivel_prata/implementacao/ocorrencias_par_rev.c \
+    -o /tmp/omp_c$c nivel_prata/src/ocorrencias_par_rev.c \
     src/comum/entrada.c src/comum/ocorrencias.c
 done
 
@@ -127,7 +127,7 @@ SAIDA=nivel_prata/resultados/brutos/piloto_chunk.csv \
 nivel_prata/.venv/bin/python nivel_prata/benchmark/analisa.py piloto
 ```
 
-O menor tempo mediano foi obtido com `CHUNK_SIZE = 65536`, fixado como padrão em `nivel_prata/implementacao/ocorrencias_par_rev.c`.
+O menor tempo mediano foi obtido com `CHUNK_SIZE = 65536`, fixado como padrão em `nivel_prata/src/ocorrencias_par_rev.c`.
 
 ### 4. Comparação oficial (OpenMP inicial × OpenMP revisada)
 

@@ -56,7 +56,7 @@ fi
 if [ -n "$BLOCO_CUSTOM" ]; then
     BIN_TEMP="/tmp/openmpi_rev_b${BLOCO_CUSTOM}"
     if ! mpicc -O2 -Wall -Wextra -Iinclude -DBLOCO_POR_RANK="$BLOCO_CUSTOM" \
-        -o "$BIN_TEMP" nivel_diamante/implementacao/ocorrencias_mpi_rev.c \
+        -o "$BIN_TEMP" nivel_diamante/src/ocorrencias_mpi_rev.c \
         src/comum/entrada.c src/comum/ocorrencias.c; then
         echo "Erro: falha ao compilar com BLOCO_POR_RANK=$BLOCO_CUSTOM." >&2
         exit 1
