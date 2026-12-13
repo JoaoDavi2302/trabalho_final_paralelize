@@ -1,76 +1,78 @@
-# Ambiente de execucao - Nivel Diamante (OpenMPI)
-Data da coleta: 2026-12-11 19:45:54 -03
+# Ambiente de execucao - Nivel Diamante (OpenMPI + OpenMP)
+Data da coleta: 2026-12-12 18:53:34 -03
 
 ## Equipamento
-sys_vendor: LENOVO
-product_name: 20L6SAT500
-product_version: ThinkPad T480
 
 ## Processador (lscpu)
 Architecture:                            x86_64
-CPU(s):                                  8
-Model name:                              Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 5700X 8-Core Processor
 Thread(s) per core:                      2
-Core(s) per socket:                      4
+Core(s) per socket:                      8
 Socket(s):                               1
-CPU(s) scaling MHz:                      60%
-CPU max MHz:                             3600.0000
-CPU min MHz:                             400.0000
-L1d cache:                               128 KiB (4 instances)
-L1i cache:                               128 KiB (4 instances)
-L2 cache:                                1 MiB (4 instances)
-L3 cache:                                6 MiB (1 instance)
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                32 MiB (1 instance)
 NUMA node(s):                            1
 
-## Nota de topologia e suporte a 8 processos (SMT)
-Nucleos fisicos detectados: 4
-Threads logicas (CPUs) detectadas: 8
-Observacao: a CPU possui 4 nucleos fisicos e 8 threads logicas (SMT/Hyper-Threading).
-Por padrao, o OpenMPI 5 (PRRTE) limita slots aos 4 nucleos fisicos.
-Para p in {1, 2, 4}, usa-se mpirun -np <p> (mapeamento padrao por nucleo fisico).
-Para p = 8, usa-se mpirun --use-hwthread-cpus -np 8, utilizando as 8 threads logicas (SMT) sobre 4 nucleos fisicos.
+## Nota de topologia e suporte a 8 processos
+Nucleos fisicos detectados: 8
+Threads logicas (CPUs) detectadas: 16
+Observacao: a CPU possui 8 nucleos fisicos (16 threads logicas).
+Todas as configuracoes p in {1, 2, 4, 8} executam exclusivamente em nucleos fisicos (mpirun -np <p>, sem SMT/oversubscribe).
 
 ## Governor de frequencia / boost
-scaling_governor (cpu0): powersave
-scaling_driver (cpu0): intel_pstate
-energy_performance_preference (cpu0): balance_performance
 
 ## Memoria
                total        used        free      shared  buff/cache   available
-Mem:           7.6Gi       3.4Gi       209Mi       673Mi       4.5Gi       4.2Gi
-Swap:             0B          0B          0B
-MemTotal:        8005712 kB
+Mem:           7.7Gi       591Mi       5.3Gi       4.1Mi       2.0Gi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+MemTotal:        8091524 kB
 
 ## Sistema operacional
-Linux 6.18.60_1 x86_64 GNU/Linux
-ID="void"
-PRETTY_NAME="Void Linux"
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04 LTS"
+ID=ubuntu
 
-## Compilador e OpenMPI
-gcc (GCC) 14.2.1 20250405
-cc (GCC) 14.2.1 20250405
-mpicc --showme: cc -I/usr/include -Wl,-rpath -Wl,/usr/lib64 -Wl,--enable-new-dtags -lmpi
-mpirun (Open MPI) 5.0.11
-Open MPI v5.0.11
+## Compilador, OpenMP e OpenMPI
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+libgomp: /usr/lib/gcc/x86_64-linux-gnu/15/libgomp.so
+_OPENMP: 201511
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+mpicc --showme: gcc -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi
+--------------------------------------------------------------------------
+Sorry!  You were supposed to get help about:
+    version
+But I couldn't open the help file:
+    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-schizo-ompi.txt: No such file or directory
+    /usr/lib/x86_64-linux-gnu/prrte3/share/prte/help-schizo-ompi.txt: No such file or directory.
+Sorry!
+--------------------------------------------------------------------------
+Open MPI v5.0.10
 
 
 ## Flags de compilacao (Makefile)
-CC     = gcc
-MPICC  = mpicc
-CFLAGS = -O2 -Wall -Wextra -Iinclude
+CC       = gcc
+MPICC    = mpicc
+CFLAGS   = -O2 -Wall -Wextra -Iinclude
+OMPFLAGS = -fopenmp
 
-## Comandos exatos de compilacao e execucao (Desafio 1)
-Compilacao sequencial: gcc -O2 -Wall -Wextra -Iinclude -o bin/sequencial src/sequencial/ocorrencias_seq.c src/comum/entrada.c src/comum/ocorrencias.c
-Compilacao OpenMPI:    mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi nivel_ouro/src/ocorrencias_mpi.c src/comum/entrada.c src/comum/ocorrencias.c
-Execucao sequencial:   ./bin/sequencial dados/<entrada>.csv <saida.csv>
-Execucao OpenMPI p<=4: mpirun -np <p> ./bin/openmpi dados/<entrada>.csv <saida.csv>
-Execucao OpenMPI p=8:  mpirun --use-hwthread-cpus -np 8 ./bin/openmpi dados/<entrada>.csv <saida.csv>
+## Comandos exatos de compilacao e execucao
+Compilacao sequencial:   gcc -O2 -Wall -Wextra -Iinclude -o bin/sequencial src/sequencial/ocorrencias_seq.c src/comum/entrada.c src/comum/ocorrencias.c
+Compilacao OpenMP rev.:  gcc -O2 -Wall -Wextra -Iinclude -fopenmp -o bin/openmp_rev nivel_prata/implementacao/ocorrencias_par_rev.c src/comum/entrada.c src/comum/ocorrencias.c
+Compilacao OpenMPI ini.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi nivel_ouro/src/ocorrencias_mpi.c src/comum/entrada.c src/comum/ocorrencias.c
+Compilacao OpenMPI rev.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_rev nivel_diamante/implementacao/ocorrencias_mpi_rev.c src/comum/entrada.c src/comum/ocorrencias.c
+Compilacao diagnostico:  mpicc -O2 -Wall -Wextra -Iinclude -o nivel_diamante/diagnostico/openmpi_diag nivel_diamante/diagnostico/ocorrencias_mpi_diag.c src/comum/entrada.c src/comum/ocorrencias.c
+Execucao sequencial:     ./bin/sequencial dados/<entrada>.csv <saida.csv>
+Execucao OpenMP rev.:    ./bin/openmp_rev dados/<entrada>.csv <saida.csv> <threads>
+Execucao OpenMPI:        mpirun -np <p> ./bin/<openmpi|openmpi_rev> dados/<entrada>.csv <saida.csv>
 
-## Variaveis OpenMPI / PMIx / PRTE no ambiente
-(nenhuma definida; padrao do OpenMPI)
+## Variaveis OpenMP / OpenMPI / PMIx / PRTE no ambiente
+(nenhuma definida; padrao dos runtimes)
 
 ## Python (analise)
-Python 3.14.8
+Python 3.14.4
 
 ## Carga do sistema no momento da coleta
- 19:45:54 up 1 day, 54 min,  0 users,  load average: 0.42, 0.88, 0.79
+ 18:53:35 up 1 min,  1 user,  load average: 0.30, 0.13, 0.05

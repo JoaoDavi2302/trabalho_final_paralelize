@@ -1,0 +1,385 @@
+========================================================================
+ Nivel Diamante - Bateria Unificada (Desafios 1, 2, 4 e 5)
+ Inicio: 2026-12-12 18:53:34 -03
+ Repositorio: /home/khey/trabalho_final_paralelize
+ CPU: 8 nucleos fisicos / 16 threads logicas
+ Politica MPI: mpirun -np P para p in {1, 2, 4, 8} (todos em nucleos fisicos)
+========================================================================
+
+[Etapa 1/7] Preflight check: OK (gcc, mpicc, mpirun, make, python3, tar)
+
+[Etapa 2/7] Coleta de ambiente -> nivel_diamante/resultados/ambiente.txt
+>>> ./nivel_diamante/benchmark/coleta_ambiente_mpi.sh nivel_diamante/resultados/ambiente.txt
+Ambiente registrado em nivel_diamante/resultados/ambiente.txt
+
+[Etapa 3/7] Compilacao limpa e verificacao dos dados (semente 42)
+>>> make -B gera_csv sequencial openmp_rev openmpi openmpi_rev
+mkdir -p bin
+gcc -O2 -Wall -Wextra -Iinclude -o bin/gera_csv src/geracao/gera_csv.c src/geracao/generate_data.c
+gcc -O2 -Wall -Wextra -Iinclude -o bin/sequencial src/sequencial/ocorrencias_seq.c src/comum/entrada.c src/comum/ocorrencias.c
+gcc -O2 -Wall -Wextra -Iinclude -fopenmp -o bin/openmp_rev nivel_prata/implementacao/ocorrencias_par_rev.c src/comum/entrada.c src/comum/ocorrencias.c
+mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi nivel_ouro/src/ocorrencias_mpi.c src/comum/entrada.c src/comum/ocorrencias.c
+mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_rev nivel_diamante/implementacao/ocorrencias_mpi_rev.c src/comum/entrada.c src/comum/ocorrencias.c
+>>> mpicc -O2 -Wall -Wextra -Iinclude -o nivel_diamante/diagnostico/openmpi_diag nivel_diamante/diagnostico/ocorrencias_mpi_diag.c src/comum/entrada.c src/comum/ocorrencias.c
+>>> make dados
+mkdir -p dados
+./bin/gera_csv 10000 42 dados/pequeno.csv
+./bin/gera_csv 1000000 42 dados/medio.csv
+./bin/gera_csv 10000000 42 dados/grande.csv
+
+[Etapa 4/7] Desafio 1: Sequencial x OpenMPI inicial (pequeno, medio, grande; p=1,2,4,8)
+>>> VERSOES='seq mpi' ENTRADAS='pequeno medio grande' PROCS='1 2 4 8' AQUEC=1 REPS=5 INTERCALAR=0 SAIDA=nivel_diamante/resultados/brutos/principal_mpi.csv ./nivel_diamante/benchmark/benchmark_mpi.sh
+Benchmark MPI: versoes=[seq mpi] entradas=[pequeno medio grande] procs=[1 2 4 8] aquec=1 reps=5 intercalar=0 (cores_fisicos=8; p>8 usa --use-hwthread-cpus)
+  seq        pequeno  p=1  rep=aquecimento   0.000075 s  OK
+  seq        pequeno  p=1  rep=1             0.000074 s  OK
+  seq        pequeno  p=1  rep=2             0.000087 s  OK
+  seq        pequeno  p=1  rep=3             0.000074 s  OK
+  seq        pequeno  p=1  rep=4             0.000074 s  OK
+  seq        pequeno  p=1  rep=5             0.000074 s  OK
+  mpi        pequeno  p=1  rep=aquecimento   0.000080 s  OK
+  mpi        pequeno  p=1  rep=1             0.000081 s  OK
+  mpi        pequeno  p=1  rep=2             0.000080 s  OK
+  mpi        pequeno  p=1  rep=3             0.000081 s  OK
+  mpi        pequeno  p=1  rep=4             0.000080 s  OK
+  mpi        pequeno  p=1  rep=5             0.000097 s  OK
+  mpi        pequeno  p=2  rep=aquecimento   0.000084 s  OK
+  mpi        pequeno  p=2  rep=1             0.000084 s  OK
+  mpi        pequeno  p=2  rep=2             0.000088 s  OK
+  mpi        pequeno  p=2  rep=3             0.000086 s  OK
+  mpi        pequeno  p=2  rep=4             0.000085 s  OK
+  mpi        pequeno  p=2  rep=5             0.000084 s  OK
+  mpi        pequeno  p=4  rep=aquecimento   0.000095 s  OK
+  mpi        pequeno  p=4  rep=1             0.000096 s  OK
+  mpi        pequeno  p=4  rep=2             0.000098 s  OK
+  mpi        pequeno  p=4  rep=3             0.000096 s  OK
+  mpi        pequeno  p=4  rep=4             0.000093 s  OK
+  mpi        pequeno  p=4  rep=5             0.000099 s  OK
+  mpi        pequeno  p=8  rep=aquecimento   0.000129 s  OK
+  mpi        pequeno  p=8  rep=1             0.000140 s  OK
+  mpi        pequeno  p=8  rep=2             0.000161 s  OK
+  mpi        pequeno  p=8  rep=3             0.000229 s  OK
+  mpi        pequeno  p=8  rep=4             0.000143 s  OK
+  mpi        pequeno  p=8  rep=5             0.000140 s  OK
+  seq        medio    p=1  rep=aquecimento   0.007743 s  OK
+  seq        medio    p=1  rep=1             0.007451 s  OK
+  seq        medio    p=1  rep=2             0.007396 s  OK
+  seq        medio    p=1  rep=3             0.007339 s  OK
+  seq        medio    p=1  rep=4             0.007424 s  OK
+  seq        medio    p=1  rep=5             0.007412 s  OK
+  mpi        medio    p=1  rep=aquecimento   0.007845 s  OK
+  mpi        medio    p=1  rep=1             0.007913 s  OK
+  mpi        medio    p=1  rep=2             0.007893 s  OK
+  mpi        medio    p=1  rep=3             0.007950 s  OK
+  mpi        medio    p=1  rep=4             0.007827 s  OK
+  mpi        medio    p=1  rep=5             0.008123 s  OK
+  mpi        medio    p=2  rep=aquecimento   0.006641 s  OK
+  mpi        medio    p=2  rep=1             0.006586 s  OK
+  mpi        medio    p=2  rep=2             0.006716 s  OK
+  mpi        medio    p=2  rep=3             0.006680 s  OK
+  mpi        medio    p=2  rep=4             0.006721 s  OK
+  mpi        medio    p=2  rep=5             0.006837 s  OK
+  mpi        medio    p=4  rep=aquecimento   0.006121 s  OK
+  mpi        medio    p=4  rep=1             0.006072 s  OK
+  mpi        medio    p=4  rep=2             0.006447 s  OK
+  mpi        medio    p=4  rep=3             0.006197 s  OK
+  mpi        medio    p=4  rep=4             0.005995 s  OK
+  mpi        medio    p=4  rep=5             0.006872 s  OK
+  mpi        medio    p=8  rep=aquecimento   0.006610 s  OK
+  mpi        medio    p=8  rep=1             0.007541 s  OK
+  mpi        medio    p=8  rep=2             0.007122 s  OK
+  mpi        medio    p=8  rep=3             0.007998 s  OK
+  mpi        medio    p=8  rep=4             0.007021 s  OK
+  mpi        medio    p=8  rep=5             0.007023 s  OK
+  seq        grande   p=1  rep=aquecimento   0.075080 s  OK
+  seq        grande   p=1  rep=1             0.074133 s  OK
+  seq        grande   p=1  rep=2             0.075126 s  OK
+  seq        grande   p=1  rep=3             0.074774 s  OK
+  seq        grande   p=1  rep=4             0.090057 s  OK
+  seq        grande   p=1  rep=5             0.074466 s  OK
+  mpi        grande   p=1  rep=aquecimento   0.080087 s  OK
+  mpi        grande   p=1  rep=1             0.081923 s  OK
+  mpi        grande   p=1  rep=2             0.079163 s  OK
+  mpi        grande   p=1  rep=3             0.078741 s  OK
+  mpi        grande   p=1  rep=4             0.079109 s  OK
+  mpi        grande   p=1  rep=5             0.080150 s  OK
+  mpi        grande   p=2  rep=aquecimento   0.091869 s  OK
+  mpi        grande   p=2  rep=1             0.095534 s  OK
+  mpi        grande   p=2  rep=2             0.071784 s  OK
+  mpi        grande   p=2  rep=3             0.079686 s  OK
+  mpi        grande   p=2  rep=4             0.070585 s  OK
+  mpi        grande   p=2  rep=5             0.070922 s  OK
+  mpi        grande   p=4  rep=aquecimento   0.098181 s  OK
+  mpi        grande   p=4  rep=1             0.097471 s  OK
+  mpi        grande   p=4  rep=2             0.062936 s  OK
+  mpi        grande   p=4  rep=3             0.069893 s  OK
+  mpi        grande   p=4  rep=4             0.062551 s  OK
+  mpi        grande   p=4  rep=5             0.062766 s  OK
+  mpi        grande   p=8  rep=aquecimento   0.079812 s  OK
+  mpi        grande   p=8  rep=1             0.071542 s  OK
+  mpi        grande   p=8  rep=2             0.112175 s  OK
+  mpi        grande   p=8  rep=3             0.082943 s  OK
+  mpi        grande   p=8  rep=4             0.074119 s  OK
+  mpi        grande   p=8  rep=5             0.080710 s  OK
+Concluido: 90 execucoes, 0 falhas de validacao. Bruto em nivel_diamante/resultados/brutos/principal_mpi.csv
+
+[Etapa 5/7] Desafio 2: Diagnostico por fases em grande.csv (p=2,4,8)
+>>> PROCS='2 4 8' SAIDA=nivel_diamante/resultados/brutos/diagnostico_fases.csv ./nivel_diamante/diagnostico/roda_diagnostico.sh
+Diagnostico por fases: entrada=dados/grande.csv procs=[2 4 8] (cores_fisicos=8; p>8 usa --use-hwthread-cpus)
+  p=2  rep=aquecimento prep=0.000023 scat=0.026994 proc=[0.039812..0.039824] red=0.000025 tot=0.066843 OK
+  p=2  rep=1           prep=0.000021 scat=0.026530 proc=[0.039911..0.040247] red=0.000350 tot=0.066801 OK
+  p=2  rep=2           prep=0.000020 scat=0.026578 proc=[0.039909..0.040459] red=0.000577 tot=0.067065 OK
+  p=2  rep=3           prep=0.000021 scat=0.026224 proc=[0.039985..0.040221] red=0.000269 tot=0.066478 OK
+  p=2  rep=4           prep=0.000024 scat=0.026622 proc=[0.039739..0.039905] red=0.000195 tot=0.066557 OK
+  p=2  rep=5           prep=0.000021 scat=0.026648 proc=[0.039780..0.039837] red=0.000071 tot=0.066511 OK
+  p=4  rep=aquecimento prep=0.000032 scat=0.041444 proc=[0.019785..0.020428] red=0.027162 tot=0.061400 OK
+  p=4  rep=1           prep=0.000021 scat=0.046409 proc=[0.019861..0.024625] red=0.037749 tot=0.071126 OK
+  p=4  rep=2           prep=0.000033 scat=0.044860 proc=[0.021691..0.028021] red=0.033619 tot=0.073023 OK
+  p=4  rep=3           prep=0.000031 scat=0.043074 proc=[0.019938..0.020692] red=0.027156 tot=0.063638 OK
+  p=4  rep=4           prep=0.000029 scat=0.043208 proc=[0.019787..0.020541] red=0.025926 tot=0.063214 OK
+  p=4  rep=5           prep=0.000027 scat=0.044215 proc=[0.022521..0.037105] red=0.042601 tot=0.081422 OK
+  p=8  rep=aquecimento prep=0.000027 scat=0.052505 proc=[0.010718..0.013995] red=0.045112 tot=0.063416 OK
+  p=8  rep=1           prep=0.000036 scat=0.060669 proc=[0.010443..0.014643] red=0.056746 tot=0.074900 OK
+  p=8  rep=2           prep=0.000025 scat=0.055330 proc=[0.010867..0.014362] red=0.048023 tot=0.067579 OK
+  p=8  rep=3           prep=0.000026 scat=0.056923 proc=[0.010714..0.014561] red=0.045557 tot=0.067953 OK
+  p=8  rep=4           prep=0.000035 scat=0.068393 proc=[0.011352..0.014917] red=0.061290 tot=0.082874 OK
+  p=8  rep=5           prep=0.000068 scat=0.057592 proc=[0.010646..0.015121] red=0.054158 tot=0.072413 OK
+Concluido: falhas=0 | salvo em nivel_diamante/resultados/brutos/diagnostico_fases.csv
+
+[Etapa 6/7] Desafio 4: Comparacao controlada intercalada em grande.csv (seq, mpi, mpi_rev; p=2,4)
+>>> VERSOES='seq' ENTRADAS='grande' PROCS='1' AQUEC=1 REPS=5 INTERCALAR=0 SAIDA=nivel_diamante/saidas_tmp/comp_seq.csv ./nivel_diamante/benchmark/benchmark_mpi.sh
+Benchmark MPI: versoes=[seq] entradas=[grande] procs=[1] aquec=1 reps=5 intercalar=0 (cores_fisicos=8; p>8 usa --use-hwthread-cpus)
+  seq        grande   p=1  rep=aquecimento   0.074516 s  OK
+  seq        grande   p=1  rep=1             0.074339 s  OK
+  seq        grande   p=1  rep=2             0.074817 s  OK
+  seq        grande   p=1  rep=3             0.083342 s  OK
+  seq        grande   p=1  rep=4             0.074310 s  OK
+  seq        grande   p=1  rep=5             0.074163 s  OK
+Concluido: 6 execucoes, 0 falhas de validacao. Bruto em nivel_diamante/saidas_tmp/comp_seq.csv
+>>> VERSOES='mpi mpi_rev' ENTRADAS='grande' PROCS='2 4' AQUEC=1 REPS=5 INTERCALAR=1 SAIDA=nivel_diamante/saidas_tmp/comp_mpi.csv ./nivel_diamante/benchmark/benchmark_mpi.sh
+Benchmark MPI: versoes=[mpi mpi_rev] entradas=[grande] procs=[2 4] aquec=1 reps=5 intercalar=1 (cores_fisicos=8; p>8 usa --use-hwthread-cpus)
+  mpi        grande   p=2  rep=aquecimento   0.066447 s  OK
+  mpi_rev    grande   p=2  rep=aquecimento   0.044973 s  OK
+  mpi        grande   p=2  rep=1             0.066126 s  OK
+  mpi_rev    grande   p=2  rep=1             0.045193 s  OK
+  mpi        grande   p=2  rep=2             0.067177 s  OK
+  mpi_rev    grande   p=2  rep=2             0.044957 s  OK
+  mpi        grande   p=2  rep=3             0.068830 s  OK
+  mpi_rev    grande   p=2  rep=3             0.054744 s  OK
+  mpi        grande   p=2  rep=4             0.067027 s  OK
+  mpi_rev    grande   p=2  rep=4             0.045322 s  OK
+  mpi        grande   p=2  rep=5             0.065952 s  OK
+  mpi_rev    grande   p=2  rep=5             0.045125 s  OK
+  mpi        grande   p=4  rep=aquecimento   0.073295 s  OK
+  mpi_rev    grande   p=4  rep=aquecimento   0.030686 s  OK
+  mpi        grande   p=4  rep=1             0.066320 s  OK
+  mpi_rev    grande   p=4  rep=1             0.029484 s  OK
+  mpi        grande   p=4  rep=2             0.063045 s  OK
+  mpi_rev    grande   p=4  rep=2             0.033524 s  OK
+  mpi        grande   p=4  rep=3             0.066816 s  OK
+  mpi_rev    grande   p=4  rep=3             0.028914 s  OK
+  mpi        grande   p=4  rep=4             0.065146 s  OK
+  mpi_rev    grande   p=4  rep=4             0.032773 s  OK
+  mpi        grande   p=4  rep=5             0.059151 s  OK
+  mpi_rev    grande   p=4  rep=5             0.032398 s  OK
+Concluido: 24 execucoes, 0 falhas de validacao. Bruto em nivel_diamante/saidas_tmp/comp_mpi.csv
+
+[Etapa 7/7] Desafio 5: Comparacao integrada (seq, omp_rev, mpi_rev; pequeno, medio, grande; p=1,2,4,8)
+>>> VERSOES='seq omp_rev mpi_rev' ENTRADAS='pequeno medio grande' PROCS='1 2 4 8' AQUEC=1 REPS=5 INTERCALAR=0 SAIDA=nivel_diamante/resultados/brutos/comparacao_integrada.csv ./nivel_diamante/benchmark/benchmark_mpi.sh
+Benchmark MPI: versoes=[seq omp_rev mpi_rev] entradas=[pequeno medio grande] procs=[1 2 4 8] aquec=1 reps=5 intercalar=0 (cores_fisicos=8; p>8 usa --use-hwthread-cpus)
+  seq        pequeno  p=1  rep=aquecimento   0.000075 s  OK
+  seq        pequeno  p=1  rep=1             0.000074 s  OK
+  seq        pequeno  p=1  rep=2             0.000074 s  OK
+  seq        pequeno  p=1  rep=3             0.000074 s  OK
+  seq        pequeno  p=1  rep=4             0.000078 s  OK
+  seq        pequeno  p=1  rep=5             0.000101 s  OK
+  omp_rev    pequeno  p=1  rep=aquecimento   0.000080 s  OK
+  omp_rev    pequeno  p=1  rep=1             0.000087 s  OK
+  omp_rev    pequeno  p=1  rep=2             0.000078 s  OK
+  omp_rev    pequeno  p=1  rep=3             0.000079 s  OK
+  omp_rev    pequeno  p=1  rep=4             0.000079 s  OK
+  omp_rev    pequeno  p=1  rep=5             0.000080 s  OK
+  omp_rev    pequeno  p=2  rep=aquecimento   0.000563 s  OK
+  omp_rev    pequeno  p=2  rep=1             0.000226 s  OK
+  omp_rev    pequeno  p=2  rep=2             0.000201 s  OK
+  omp_rev    pequeno  p=2  rep=3             0.000182 s  OK
+  omp_rev    pequeno  p=2  rep=4             0.000186 s  OK
+  omp_rev    pequeno  p=2  rep=5             0.000165 s  OK
+  omp_rev    pequeno  p=4  rep=aquecimento   0.000299 s  OK
+  omp_rev    pequeno  p=4  rep=1             0.000283 s  OK
+  omp_rev    pequeno  p=4  rep=2             0.000291 s  OK
+  omp_rev    pequeno  p=4  rep=3             0.000283 s  OK
+  omp_rev    pequeno  p=4  rep=4             0.000355 s  OK
+  omp_rev    pequeno  p=4  rep=5             0.000289 s  OK
+  omp_rev    pequeno  p=8  rep=aquecimento   0.000495 s  OK
+  omp_rev    pequeno  p=8  rep=1             0.000553 s  OK
+  omp_rev    pequeno  p=8  rep=2             0.000533 s  OK
+  omp_rev    pequeno  p=8  rep=3             0.000513 s  OK
+  omp_rev    pequeno  p=8  rep=4             0.000492 s  OK
+  omp_rev    pequeno  p=8  rep=5             0.000499 s  OK
+  mpi_rev    pequeno  p=1  rep=aquecimento   0.000093 s  OK
+  mpi_rev    pequeno  p=1  rep=1             0.000088 s  OK
+  mpi_rev    pequeno  p=1  rep=2             0.000076 s  OK
+  mpi_rev    pequeno  p=1  rep=3             0.000076 s  OK
+  mpi_rev    pequeno  p=1  rep=4             0.000077 s  OK
+  mpi_rev    pequeno  p=1  rep=5             0.000076 s  OK
+  mpi_rev    pequeno  p=2  rep=aquecimento   0.000086 s  OK
+  mpi_rev    pequeno  p=2  rep=1             0.000083 s  OK
+  mpi_rev    pequeno  p=2  rep=2             0.000084 s  OK
+  mpi_rev    pequeno  p=2  rep=3             0.000084 s  OK
+  mpi_rev    pequeno  p=2  rep=4             0.000100 s  OK
+  mpi_rev    pequeno  p=2  rep=5             0.000083 s  OK
+  mpi_rev    pequeno  p=4  rep=aquecimento   0.000095 s  OK
+  mpi_rev    pequeno  p=4  rep=1             0.000151 s  OK
+  mpi_rev    pequeno  p=4  rep=2             0.000097 s  OK
+  mpi_rev    pequeno  p=4  rep=3             0.000110 s  OK
+  mpi_rev    pequeno  p=4  rep=4             0.000119 s  OK
+  mpi_rev    pequeno  p=4  rep=5             0.000101 s  OK
+  mpi_rev    pequeno  p=8  rep=aquecimento   0.000157 s  OK
+  mpi_rev    pequeno  p=8  rep=1             0.000135 s  OK
+  mpi_rev    pequeno  p=8  rep=2             0.000176 s  OK
+  mpi_rev    pequeno  p=8  rep=3             0.000165 s  OK
+  mpi_rev    pequeno  p=8  rep=4             0.000141 s  OK
+  mpi_rev    pequeno  p=8  rep=5             0.000155 s  OK
+  seq        medio    p=1  rep=aquecimento   0.007468 s  OK
+  seq        medio    p=1  rep=1             0.007384 s  OK
+  seq        medio    p=1  rep=2             0.007449 s  OK
+  seq        medio    p=1  rep=3             0.007622 s  OK
+  seq        medio    p=1  rep=4             0.007454 s  OK
+  seq        medio    p=1  rep=5             0.007462 s  OK
+  omp_rev    medio    p=1  rep=aquecimento   0.007528 s  OK
+  omp_rev    medio    p=1  rep=1             0.007617 s  OK
+  omp_rev    medio    p=1  rep=2             0.007613 s  OK
+  omp_rev    medio    p=1  rep=3             0.007618 s  OK
+  omp_rev    medio    p=1  rep=4             0.007680 s  OK
+  omp_rev    medio    p=1  rep=5             0.007649 s  OK
+  omp_rev    medio    p=2  rep=aquecimento   0.004136 s  OK
+  omp_rev    medio    p=2  rep=1             0.004251 s  OK
+  omp_rev    medio    p=2  rep=2             0.004094 s  OK
+  omp_rev    medio    p=2  rep=3             0.004110 s  OK
+  omp_rev    medio    p=2  rep=4             0.004267 s  OK
+  omp_rev    medio    p=2  rep=5             0.004149 s  OK
+  omp_rev    medio    p=4  rep=aquecimento   0.002561 s  OK
+  omp_rev    medio    p=4  rep=1             0.002600 s  OK
+  omp_rev    medio    p=4  rep=2             0.002484 s  OK
+  omp_rev    medio    p=4  rep=3             0.002327 s  OK
+  omp_rev    medio    p=4  rep=4             0.002434 s  OK
+  omp_rev    medio    p=4  rep=5             0.002435 s  OK
+  omp_rev    medio    p=8  rep=aquecimento   0.002003 s  OK
+  omp_rev    medio    p=8  rep=1             0.001814 s  OK
+  omp_rev    medio    p=8  rep=2             0.001590 s  OK
+  omp_rev    medio    p=8  rep=3             0.001844 s  OK
+  omp_rev    medio    p=8  rep=4             0.002243 s  OK
+  omp_rev    medio    p=8  rep=5             0.001826 s  OK
+  mpi_rev    medio    p=1  rep=aquecimento   0.007437 s  OK
+  mpi_rev    medio    p=1  rep=1             0.007458 s  OK
+  mpi_rev    medio    p=1  rep=2             0.007395 s  OK
+  mpi_rev    medio    p=1  rep=3             0.007459 s  OK
+  mpi_rev    medio    p=1  rep=4             0.007552 s  OK
+  mpi_rev    medio    p=1  rep=5             0.007373 s  OK
+  mpi_rev    medio    p=2  rep=aquecimento   0.004912 s  OK
+  mpi_rev    medio    p=2  rep=1             0.004919 s  OK
+  mpi_rev    medio    p=2  rep=2             0.005941 s  OK
+  mpi_rev    medio    p=2  rep=3             0.004838 s  OK
+  mpi_rev    medio    p=2  rep=4             0.004797 s  OK
+  mpi_rev    medio    p=2  rep=5             0.004842 s  OK
+  mpi_rev    medio    p=4  rep=aquecimento   0.004129 s  OK
+  mpi_rev    medio    p=4  rep=1             0.004902 s  OK
+  mpi_rev    medio    p=4  rep=2             0.005043 s  OK
+  mpi_rev    medio    p=4  rep=3             0.004377 s  OK
+  mpi_rev    medio    p=4  rep=4             0.003978 s  OK
+  mpi_rev    medio    p=4  rep=5             0.004422 s  OK
+  mpi_rev    medio    p=8  rep=aquecimento   0.005176 s  OK
+  mpi_rev    medio    p=8  rep=1             0.004824 s  OK
+  mpi_rev    medio    p=8  rep=2             0.005649 s  OK
+  mpi_rev    medio    p=8  rep=3             0.005143 s  OK
+  mpi_rev    medio    p=8  rep=4             0.005101 s  OK
+  mpi_rev    medio    p=8  rep=5             0.004998 s  OK
+  seq        grande   p=1  rep=aquecimento   0.075187 s  OK
+  seq        grande   p=1  rep=1             0.074964 s  OK
+  seq        grande   p=1  rep=2             0.074463 s  OK
+  seq        grande   p=1  rep=3             0.075080 s  OK
+  seq        grande   p=1  rep=4             0.073992 s  OK
+  seq        grande   p=1  rep=5             0.079177 s  OK
+  omp_rev    grande   p=1  rep=aquecimento   0.076339 s  OK
+  omp_rev    grande   p=1  rep=1             0.076045 s  OK
+  omp_rev    grande   p=1  rep=2             0.075864 s  OK
+  omp_rev    grande   p=1  rep=3             0.076373 s  OK
+  omp_rev    grande   p=1  rep=4             0.075987 s  OK
+  omp_rev    grande   p=1  rep=5             0.076837 s  OK
+  omp_rev    grande   p=2  rep=aquecimento   0.038603 s  OK
+  omp_rev    grande   p=2  rep=1             0.044316 s  OK
+  omp_rev    grande   p=2  rep=2             0.039105 s  OK
+  omp_rev    grande   p=2  rep=3             0.041067 s  OK
+  omp_rev    grande   p=2  rep=4             0.038444 s  OK
+  omp_rev    grande   p=2  rep=5             0.038413 s  OK
+  omp_rev    grande   p=4  rep=aquecimento   0.019687 s  OK
+  omp_rev    grande   p=4  rep=1             0.019846 s  OK
+  omp_rev    grande   p=4  rep=2             0.019687 s  OK
+  omp_rev    grande   p=4  rep=3             0.022248 s  OK
+  omp_rev    grande   p=4  rep=4             0.019733 s  OK
+  omp_rev    grande   p=4  rep=5             0.020795 s  OK
+  omp_rev    grande   p=8  rep=aquecimento   0.011860 s  OK
+  omp_rev    grande   p=8  rep=1             0.011325 s  OK
+  omp_rev    grande   p=8  rep=2             0.011604 s  OK
+  omp_rev    grande   p=8  rep=3             0.011895 s  OK
+  omp_rev    grande   p=8  rep=4             0.011495 s  OK
+  omp_rev    grande   p=8  rep=5             0.011573 s  OK
+  mpi_rev    grande   p=1  rep=aquecimento   0.074463 s  OK
+  mpi_rev    grande   p=1  rep=1             0.074254 s  OK
+  mpi_rev    grande   p=1  rep=2             0.074476 s  OK
+  mpi_rev    grande   p=1  rep=3             0.074223 s  OK
+  mpi_rev    grande   p=1  rep=4             0.074274 s  OK
+  mpi_rev    grande   p=1  rep=5             0.080400 s  OK
+  mpi_rev    grande   p=2  rep=aquecimento   0.044388 s  OK
+  mpi_rev    grande   p=2  rep=1             0.044664 s  OK
+  mpi_rev    grande   p=2  rep=2             0.044139 s  OK
+  mpi_rev    grande   p=2  rep=3             0.044291 s  OK
+  mpi_rev    grande   p=2  rep=4             0.045882 s  OK
+  mpi_rev    grande   p=2  rep=5             0.044314 s  OK
+  mpi_rev    grande   p=4  rep=aquecimento   0.031456 s  OK
+  mpi_rev    grande   p=4  rep=1             0.030509 s  OK
+  mpi_rev    grande   p=4  rep=2             0.030315 s  OK
+  mpi_rev    grande   p=4  rep=3             0.035074 s  OK
+  mpi_rev    grande   p=4  rep=4             0.033237 s  OK
+  mpi_rev    grande   p=4  rep=5             0.029125 s  OK
+  mpi_rev    grande   p=8  rep=aquecimento   0.025719 s  OK
+  mpi_rev    grande   p=8  rep=1             0.026847 s  OK
+  mpi_rev    grande   p=8  rep=2             0.028788 s  OK
+  mpi_rev    grande   p=8  rep=3             0.025773 s  OK
+  mpi_rev    grande   p=8  rep=4             0.028309 s  OK
+  mpi_rev    grande   p=8  rep=5             0.026292 s  OK
+Concluido: 162 execucoes, 0 falhas de validacao. Bruto em nivel_diamante/resultados/brutos/comparacao_integrada.csv
+
+[Analise] Gerando tabelas CSV e Markdown (somente Python stdlib)
+>>> python3 nivel_diamante/benchmark/analisa_mpi.py principal
+  validacao: todas as 90 execucoes OK em principal_mpi.csv
+  tabela: nivel_diamante/resultados/tabelas/sintese_mpi.csv
+  tabela: nivel_diamante/resultados/tabelas/sintese_mpi.md
+  tabela: nivel_diamante/resultados/tabelas/mpi1_vs_seq.csv
+  tabela: nivel_diamante/resultados/tabelas/mpi1_vs_seq.md
+  [ALERTA DE VARIABILIDADE] Configuracoes com CV >= 5% ou amplitude >= 15%:
+    - seq pequeno p=1: mediana=0.000074s, min=0.000074s, max=0.000087s (CV=7.9%, amp=17.6%)
+    - mpi pequeno p=1: mediana=0.000081s, min=0.000080s, max=0.000097s (CV=9.1%, amp=21.0%)
+    - mpi pequeno p=8: mediana=0.000143s, min=0.000140s, max=0.000229s (CV=26.7%, amp=62.2%)
+    - mpi medio p=4: mediana=0.006197s, min=0.005995s, max=0.006872s (CV=5.7%, amp=14.2%)
+    - mpi medio p=8: mediana=0.007122s, min=0.007021s, max=0.007998s (CV=6.0%, amp=13.7%)
+    - seq grande p=1: mediana=0.074774s, min=0.074133s, max=0.090057s (CV=9.2%, amp=21.3%)
+    - mpi grande p=2: mediana=0.071784s, min=0.070585s, max=0.095534s (CV=14.8%, amp=34.8%)
+    - mpi grande p=4: mediana=0.062936s, min=0.062551s, max=0.097471s (CV=23.9%, amp=55.5%)
+    - mpi grande p=8: mediana=0.080710s, min=0.071542s, max=0.112175s (CV=20.2%, amp=50.3%)
+>>> python3 nivel_diamante/benchmark/analisa_mpi.py diagnostico
+  validacao: todas as 18 execucoes OK em diagnostico_fases.csv
+  tabela: nivel_diamante/resultados/tabelas/diagnostico_fases.csv
+  tabela: nivel_diamante/resultados/tabelas/diagnostico_fases.md
+>>> python3 nivel_diamante/benchmark/analisa_mpi.py comparacao
+  validacao: todas as 30 execucoes OK em comparacao_mpi.csv
+  tabela: nivel_diamante/resultados/tabelas/comparacao_mpi.csv
+  tabela: nivel_diamante/resultados/tabelas/comparacao_mpi.md
+>>> python3 nivel_diamante/benchmark/analisa_mpi.py integrada
+  validacao: todas as 162 execucoes OK em comparacao_integrada.csv
+  tabela: nivel_diamante/resultados/tabelas/comparacao_integrada.csv
+  tabela: nivel_diamante/resultados/tabelas/comparacao_integrada.md
+
+========================================================================
+ Bateria experimental e analise concluidas: 2026-12-12 18:59:50 -03
+========================================================================

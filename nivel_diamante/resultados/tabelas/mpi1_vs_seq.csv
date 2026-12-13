@@ -1,4 +1,4 @@
 versao,entrada,registros,mediana_seq_s,mediana_mpi1_s,razao_mpi1_seq,sobrecusto_pct
-mpi,pequeno,10000,0.000098,0.000107,1.0918,9.18
-mpi,medio,1000000,0.011041,0.011422,1.0345,3.45
-mpi,grande,10000000,0.108354,0.108767,1.0038,0.38
+mpi,pequeno,10000,0.000074,0.000081,1.0946,9.46
+mpi,medio,1000000,0.007412,0.007913,1.0676,6.76
+mpi,grande,10000000,0.074774,0.079163,1.0587,5.87

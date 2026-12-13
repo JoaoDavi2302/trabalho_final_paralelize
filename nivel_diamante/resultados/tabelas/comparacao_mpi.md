@@ -2,11 +2,11 @@
 
 | Entrada (registros) | Processos | Versao | Mediana (s) | Min (s) | Max (s) | CV | Speedup | Eficiencia | Variacao vs inicial |
 |---|---|---|---|---|---|---|---|---|---|
-| grande (10.000.000) | 1 | Sequencial | 0,106715 | 0,104115 | 0,119678 | 5,8% | 1,00 | 100,0% | - |
-| grande (10.000.000) | 2 | OpenMPI inicial | 0,100792 | 0,095518 | 0,120345 | 11,8% | 1,06 | 52,9% | - |
-| grande (10.000.000) | 2 | OpenMPI revisada | 0,072209 | 0,069606 | 0,077099 | 4,0% | 1,48 | 73,9% | -28,4% |
-| grande (10.000.000) | 4 | OpenMPI inicial | 0,094916 | 0,091831 | 0,100768 | 3,9% | 1,12 | 28,1% | - |
-| grande (10.000.000) | 4 | OpenMPI revisada | 0,054019 | 0,052356 | 0,056819 | 3,2% | 1,98 | 49,4% | -43,1% |
+| grande (10.000.000) | 1 | Sequencial | 0,074339 | 0,074163 | 0,083342 | 5,4% | 1,00 | 100,0% | - |
+| grande (10.000.000) | 2 | OpenMPI inicial | 0,067027 | 0,065952 | 0,068830 | 1,7% | 1,11 | 55,5% | - |
+| grande (10.000.000) | 2 | OpenMPI revisada | 0,045193 | 0,044957 | 0,054744 | 9,5% | 1,64 | 82,2% | -32,6% |
+| grande (10.000.000) | 4 | OpenMPI inicial | 0,065146 | 0,059151 | 0,066816 | 4,8% | 1,14 | 28,5% | - |
+| grande (10.000.000) | 4 | OpenMPI revisada | 0,032398 | 0,028914 | 0,033524 | 6,4% | 2,29 | 57,4% | -50,3% |
 
 - Execucoes intercaladas na mesma sessao (1 aquecimento descartado + 5 repeticoes medidas por configuracao).
 - Ts = mediana da versao sequencial medida na mesma sessao.

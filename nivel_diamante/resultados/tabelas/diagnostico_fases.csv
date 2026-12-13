@@ -1,0 +1,4 @@
+processos,n,t_prep_alloc_s,t_prep_alloc_pct,t_scatterv_s,t_scatterv_pct,t_processa_min_s,t_processa_min_pct,t_processa_max_s,t_processa_max_pct,t_reduce_s,t_reduce_pct,t_total_s,desbalanco_ratio,desbalanco_diff_s
+2,5,0.000021,0.03,0.026578,39.93,0.039909,59.96,0.040221,60.43,0.000269,0.40,0.066557,1.008,0.000312
+4,5,0.000029,0.04,0.044215,62.16,0.019938,28.03,0.024625,34.62,0.033619,47.27,0.071126,1.235,0.004687
+8,5,0.000035,0.05,0.057592,79.53,0.010714,14.80,0.014643,20.22,0.054158,74.79,0.072413,1.367,0.003929
