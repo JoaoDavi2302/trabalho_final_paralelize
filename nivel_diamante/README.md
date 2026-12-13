@@ -2,7 +2,7 @@
 
 - **Integrantes:** João Davi Costa de Souza, Khey Niwa, Henrique Mascarenhas dos Prazeres da Silva
 - **Disciplina:** Programação Paralela
-- **Escopo deste diretório:** experimentação, diagnóstico por fases (`ocorrencias_mpi_diag.c`), otimização em blocos (`ocorrencias_mpi_rev.c`), scripts de benchmark/revalidação/análise/gráficos e resultados (medições brutas, tabelas, gráficos e relatório consolidado). A versão OpenMPI inicial permanece preservada intacta em `nivel_ouro/src/ocorrencias_mpi.c` (`bin/openmpi`).
+- **Escopo deste diretório:** experimentação, diagnóstico por fases (`ocorrencias_mpi_diag.c`), otimização em blocos (`ocorrencias_mpi_rev.c`), scripts de benchmark/revalidação/análise/gráficos e resultados (medições brutas, tabelas e gráficos). A versão OpenMPI inicial permanece preservada intacta em `nivel_ouro/src/ocorrencias_mpi.c` (`bin/openmpi`).
 
 ## Estrutura
 
@@ -10,9 +10,7 @@ Todos os comandos abaixo devem ser executados **na raiz do projeto**.
 
 ```text
 nivel_diamante/
-├── README.md                                  # Este documento (ambiente, estrutura e reprodução)
-├── docs/
-│   └── relatorio_diamante.md                  # Relatório consolidado oficial (Desafios 1 a 5)
+├── README.md                                  # Este documento (estrutura e reprodução)
 ├── src/
 │   ├── ocorrencias_mpi_rev.c                  # OpenMPI revisada (chunked MPI_Scatterv, BLOCO_POR_RANK=65536)
 │   └── ocorrencias_mpi_diag.c                 # Cópia diagnóstica isolada para breakdown por fase (Desafio 2)
@@ -139,3 +137,19 @@ python3 -m venv nivel_diamante/.venv
 nivel_diamante/.venv/bin/pip install -r nivel_diamante/benchmark/requirements.txt
 nivel_diamante/.venv/bin/python nivel_diamante/benchmark/gera_graficos.py
 ```
+
+## Nota sobre os registros históricos (`ambiente.txt` e `execucao.log`)
+
+Os arquivos `nivel_diamante/resultados/ambiente.txt` e `nivel_diamante/resultados/execucao.log` são preservados literalmente como foram gerados durante a coleta experimental oficial, sem edição posterior. Após a coleta, o repositório passou por padronização estrutural para alinhar todos os níveis; assim, os caminhos registrados naqueles logs correspondem aos caminhos atuais abaixo:
+
+| Caminho registrado nos logs | Caminho atual no repositório |
+|---|---|
+| `nivel_prata/implementacao/ocorrencias_par_rev.c` | `nivel_prata/src/ocorrencias_par_rev.c` |
+| `nivel_diamante/implementacao/ocorrencias_mpi_rev.c` | `nivel_diamante/src/ocorrencias_mpi_rev.c` |
+| `nivel_diamante/diagnostico/ocorrencias_mpi_diag.c` (`openmpi_diag`) | `nivel_diamante/src/ocorrencias_mpi_diag.c` (`bin/openmpi_diag` via `make openmpi_diag`) |
+| `nivel_diamante/diagnostico/roda_diagnostico.sh` | `nivel_diamante/benchmark/diagnostico.sh` |
+| `nivel_diamante/benchmark/coleta_ambiente_mpi.sh` | `nivel_diamante/benchmark/coleta_ambiente.sh` |
+| `nivel_diamante/benchmark/benchmark_mpi.sh` | `nivel_diamante/benchmark/benchmark.sh` |
+| `nivel_diamante/benchmark/valida_mpi_rev.sh` | `nivel_diamante/benchmark/valida_rev.sh` |
+| `nivel_diamante/benchmark/analisa_mpi.py` | `nivel_diamante/benchmark/analisa.py` |
+| `nivel_diamante/rodar_tudo_diamante.sh` | Script auxiliar temporário usado na coleta unificada e removido após a organização final |

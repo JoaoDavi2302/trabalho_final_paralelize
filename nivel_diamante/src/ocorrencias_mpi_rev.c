@@ -5,7 +5,8 @@
 // substituicao do MPI_Scatterv unico de toda a fatia por distribuicao em blocos
 // (chunked MPI_Scatterv) de tamanho BLOCO_POR_RANK registros por processo, usando
 // buffer v_local pequeno e reutilizavel (~768 KiB/rank para 65536 registros,
-// cabendo na cache L3 de 6 MiB) e mantendo MPI_IN_PLACE no rank 0.
+// cabendo folgadamente na cache L3 de 32 MiB do ambiente oficial; 6 MiB totais
+// em p=8) e mantendo MPI_IN_PLACE no rank 0.
 // O tipo derivado, o trabalho computacional (processa), o MPI_Reduce unico final
 // e a janela de cronometragem permanecem equivalentes a versao inicial.
 #include "entrada.h"

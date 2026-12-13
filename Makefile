@@ -78,11 +78,11 @@ dados: $(BIN_GERA)
 	./$(BIN_GERA) 10000000 42 $(DATA_DIR)/grande.csv
 
 # Validacao do Nivel Bronze (sequencial x OpenMP inicial)
-valida: all
+valida: all dados
 	./$(BRONZE)/valida.sh
 
 # Validacao do Nivel Prata (sequencial x OpenMP revisada)
-valida_rev: all
+valida_rev: all dados
 	./$(PRATA)/benchmark/valida_rev.sh
 
 # Validacao do Nivel Ouro (sequencial x OpenMPI)

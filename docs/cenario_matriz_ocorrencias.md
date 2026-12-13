@@ -177,10 +177,36 @@ escreve_csv(M)
 - **Dados combinados:** a matriz final, soma das matrizes locais.
 - **Condição de corrida:** todas as threads disputam as mesmas 30 células; evitada com acumuladores privados e combinação final (`reduction` sobre array ou região `critical`).
 
-## 8. Dados (a definir)
+## 8. Dados
 
-- Estrutura do registro e tamanho em memória
-- Gerador com semente e gerador pseudoaleatório próprio
-- Distribuição de status, tentativas e dias, com coerência entre os campos
-- Os três tamanhos de entrada (pequeno, médio, grande) e a justificativa
-- Caso pequeno com resposta conhecida para validação
+### 8.1 Estrutura do registro em memória
+
+Definida em `include/generate_data.h` (`struct Entrega`), ocupando **12 bytes** por registro em memória e serializada em CSV com 7 colunas (`id,regiao,volume_kg,prazo_dias,dias,tentativas,status`):
+
+- `int32_t id` (4 B), `int16_t dias` (2 B), `uint16_t regiao` (2 B), `uint8_t volume` (1 B), `uint8_t prazo_dias` (1 B), `uint8_t tentativas` (1 B), `uint8_t status` (1 B).
+
+### 8.2 Gerador sintético com semente
+
+Implementado em `src/geracao/generate_data.c` (executável `bin/gera_csv`, via `src/geracao/gera_csv.c`). O gerador inicializa o estado com `srand(semente)` e utiliza `rand()` da biblioteca padrão C (`<stdlib.h>`) em ordem fixa de sorteios. Com a mesma semente (`42`), reproduz exatamente os mesmos registros na mesma implementação da `libc`.
+
+### 8.3 Distribuições e coerência entre campos
+
+- **Região:** N 10%, NE 20%, CO 10%, SE 40%, S 20%.
+- **Status:** `EM_ESTOQUE` 10%, `EM_TRANSLADO` 15%, `ENTREGUE` 55%, `AVARIADA` 5%, `EXTRAVIADA` 3%, `RECUSADA` 7%, `ENDERECO_INVALIDO` 5%.
+- **Prazo e volume:** `prazo_dias` uniforme em `[1, 15]`; `volume` uniforme em `[1, 50]`.
+- **Coerência de `tentativas` e `dias` conforme o `status`:**
+  - `EM_ESTOQUE`: `tentativas = 0`, `dias` em `[0, prazo_dias + 3]`.
+  - `EM_TRANSLADO`: `tentativas` em `[0, 4]` (`>= 3` caracteriza `RECUSA_AUSENTE`), `dias` em `[1, prazo_dias + 4]`.
+  - Demais status (entregas encerradas): `tentativas` em `[1, 3]` para `ENTREGUE`/`RECUSADA`, `[0, 2]` para `EXTRAVIADA` e `[1, 2]` para `AVARIADA`/`ENDERECO_INVALIDO`; `dias = max(0, prazo_dias - 5 + sorteia(8))`.
+
+### 8.4 Tamanhos de entrada e casos de validação
+
+Gerados com semente `42` via `make dados`:
+
+| Entrada | Arquivo | Registros ($N$) | Memória (`Entrega[N]`) | Finalidade / justificativa |
+|---|---|---:|---:|---|
+| **Pequeno** | `dados/pequeno.csv` | `10.000` | ~117,2 KiB | Cabe integralmente em cache; evidencia o sobrecusto de paralelização e comunicação em carga curta |
+| **Médio** | `dados/medio.csv` | `1.000.000` | ~11,44 MiB | Carga intermediária onde o paralelismo já supera o custo de sincronização |
+| **Grande** | `dados/grande.csv` | `10.000.000` | ~114,44 MiB | Ultrapassa a cache L3 (32 MiB no ambiente oficial) e exercita banda de memória e comunicação distribuída |
+| *Caso conhecido* | `dados/caso_conhecido.csv` | `20` | 240 B | Validação exata contra o gabarito versionado `dados/esperado_conhecido.csv` (cobre todos os 6 tipos, precedência e custo máximo de R$ 450) |
+| *Não divisível* | `dados/nao_divisivel.csv` | `10.007` | ~117,3 KiB | Validação do particionamento quando $N \bmod p \neq 0$ |
