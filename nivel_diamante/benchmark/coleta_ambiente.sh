@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Registra o ambiente de execucao dos experimentos do Nivel Diamante (OpenMPI + OpenMP).
-# Uso (na raiz do repositorio): ./nivel_diamante/benchmark/coleta_ambiente_mpi.sh [arquivo]
+# Uso (na raiz do repositorio): ./nivel_diamante/benchmark/coleta_ambiente.sh [arquivo]
 
 cd "$(dirname "$0")/../.." || exit 1
 SAIDA="${1:-nivel_diamante/resultados/ambiente.txt}"
@@ -79,7 +79,7 @@ N_CPUS=$(nproc 2>/dev/null || echo "$N_CORES")
     echo "Compilacao OpenMP rev.:  gcc -O2 -Wall -Wextra -Iinclude -fopenmp -o bin/openmp_rev nivel_prata/implementacao/ocorrencias_par_rev.c src/comum/entrada.c src/comum/ocorrencias.c"
     echo "Compilacao OpenMPI ini.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi nivel_ouro/src/ocorrencias_mpi.c src/comum/entrada.c src/comum/ocorrencias.c"
     echo "Compilacao OpenMPI rev.: mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_rev nivel_diamante/implementacao/ocorrencias_mpi_rev.c src/comum/entrada.c src/comum/ocorrencias.c"
-    echo "Compilacao diagnostico:  mpicc -O2 -Wall -Wextra -Iinclude -o nivel_diamante/diagnostico/openmpi_diag nivel_diamante/diagnostico/ocorrencias_mpi_diag.c src/comum/entrada.c src/comum/ocorrencias.c"
+    echo "Compilacao diagnostico:  mpicc -O2 -Wall -Wextra -Iinclude -o bin/openmpi_diag nivel_diamante/implementacao/ocorrencias_mpi_diag.c src/comum/entrada.c src/comum/ocorrencias.c"
     echo "Execucao sequencial:     ./bin/sequencial dados/<entrada>.csv <saida.csv>"
     echo "Execucao OpenMP rev.:    ./bin/openmp_rev dados/<entrada>.csv <saida.csv> <threads>"
     if [ "$N_CORES" -ge 8 ]; then

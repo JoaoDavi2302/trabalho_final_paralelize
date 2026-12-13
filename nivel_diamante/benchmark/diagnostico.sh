@@ -7,7 +7,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/../.." || exit 1
 
 PROCS="${PROCS:-2 4 8}"
-BIN="nivel_diamante/diagnostico/openmpi_diag"
+BIN="bin/openmpi_diag"
 ENTRADA="dados/grande.csv"
 SAIDA_CSV="${SAIDA:-nivel_diamante/resultados/brutos/diagnostico_fases.csv}"
 DIR_TMP="nivel_diamante/saidas_tmp"

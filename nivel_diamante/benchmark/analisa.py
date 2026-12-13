@@ -10,10 +10,10 @@ Modos disponiveis:
   integrada   -> le brutos/comparacao_integrada.csv -> tabelas/comparacao_integrada.{csv,md}
 
 Uso (na raiz do repositorio):
-  python3 nivel_diamante/benchmark/analisa_mpi.py principal
-  python3 nivel_diamante/benchmark/analisa_mpi.py diagnostico
-  python3 nivel_diamante/benchmark/analisa_mpi.py comparacao
-  python3 nivel_diamante/benchmark/analisa_mpi.py integrada
+  python3 nivel_diamante/benchmark/analisa.py principal
+  python3 nivel_diamante/benchmark/analisa.py diagnostico
+  python3 nivel_diamante/benchmark/analisa.py comparacao
+  python3 nivel_diamante/benchmark/analisa.py integrada
 """
 
 import argparse

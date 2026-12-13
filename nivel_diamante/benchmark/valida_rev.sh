@@ -3,8 +3,8 @@
 # contra a versao sequencial e contra dados/esperado_conhecido.csv.
 #
 # Uso (na raiz do repositorio):
-#   ./nivel_diamante/benchmark/valida_mpi_rev.sh [--sem-grande]
-#   BLOCO_POR_RANK=3 ./nivel_diamante/benchmark/valida_mpi_rev.sh --sem-grande
+#   ./nivel_diamante/benchmark/valida_rev.sh [--sem-grande]
+#   BLOCO_POR_RANK=3 ./nivel_diamante/benchmark/valida_rev.sh --sem-grande
 
 export LC_ALL=C
 cd "$(dirname "$0")/../.." || exit 1

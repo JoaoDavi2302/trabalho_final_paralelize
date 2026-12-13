@@ -1,6 +1,6 @@
 // Copia diagnostica isolada da versao OpenMPI inicial (Nivel Ouro) para
 // medicao por fase (Desafio 2 - Nivel Diamante).
-// Uso: mpirun -np P ./nivel_diamante/diagnostico/openmpi_diag entrada.csv saida.csv
+// Uso: mpirun -np P ./bin/openmpi_diag entrada.csv saida.csv
 #include "entrada.h"
 #include "ocorrencias.h"
 #include <mpi.h>

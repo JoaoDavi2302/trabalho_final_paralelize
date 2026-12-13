@@ -15,7 +15,7 @@
 # Uso (na raiz do repositorio):
 #   VERSOES="seq mpi" ENTRADAS="pequeno medio grande" PROCS="1 2 4 8" \
 #   AQUEC=1 REPS=5 SAIDA=nivel_diamante/resultados/brutos/principal_mpi.csv \
-#   ./nivel_diamante/benchmark/benchmark_mpi.sh
+#   ./nivel_diamante/benchmark/benchmark.sh
 #
 # Variaveis:
 #   VERSOES     lista de versoes. Rotulos conhecidos: seq, mpi.
